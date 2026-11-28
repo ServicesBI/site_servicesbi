@@ -567,7 +567,7 @@
 
 /* ---------- Header no celular: logo + tema na 1ª linha, menu rolável na 2ª ---------- */
 @media (max-width: 760px) {
-    .site-header .theme-toggle {
+    .site-header .site-header__tools {
         grid-row: 1;
         grid-column: 2;
     }

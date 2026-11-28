@@ -14,7 +14,7 @@ PAGINAS_PUBLICAS = [
     ("/contato/", "0.7"),
     ("/python/", "0.6"),
     ("/excel/", "0.6"),
-    ("/jarvis/", "0.4"),
+    ("/jarvis/", "0.8"),
     ("/curriculo/", "0.4"),
 ]
 
@@ -78,7 +78,7 @@ FERRAMENTAS_HOME = [
     ("Jarvis", "Assistente de IA", "Em desenvolvimento",
      "Assistente operacional para financeiro, documentos, e-mail e agenda.",
      "Empresas que querem acesso antecipado como primeiros clientes.",
-     "Entrar na lista de espera", "wa_jarvis", "img/home/Services_Jarvis/orquestrador.webp", None),
+     "Conhecer o Jarvis", "pages:jarvis", "img/home/Services_Jarvis/orquestrador.webp", None),
     ("Automações n8n", "Python · n8n", "Sob medida",
      "Relatórios enviados sozinhos por e-mail e WhatsApp, conciliação de planilhas e integração entre sistemas.",
      "Equipes que perdem horas toda semana copiando e colando dados.",
@@ -109,7 +109,7 @@ PRODUTOS_DETALHE = [
         "texto": "Assistente operacional com IA para o financeiro, os documentos, o e-mail e a agenda. Está em desenvolvimento e abre primeiro para uma lista de empresas parceiras.",
         "itens": ["Apoio às rotinas do financeiro", "Leitura e organização de documentos", "Triagem de e-mails", "Agenda e lembretes"],
         "para": "Empresas que querem acesso antecipado como primeiros clientes.",
-        "cta": "Entrar na lista de espera", "destino": "jarvis",
+        "cta": "Conhecer o Jarvis", "destino": "jarvis",
         "img": "img/home/Services_Jarvis/orquestrador.webp", "img_dark": None,
     },
     {
@@ -408,8 +408,47 @@ def sige_institucional_page(request):
     return _redirecionar(request, "/produtos/sige/", "SIGE | ServicesBI")
 
 
+# Página do Jarvis: conexões (estado real de cada uma) e frases de exemplo.
+# tipo do selo: "ok" = funcionando/conectado, "open" = só abre o programa, "soon" = em breve.
+JARVIS_CONEXOES = [
+    ("OpenAI", "Chat e voz", "Funcionando", "ok"),
+    ("Claude e Codex", "Executores dos agentes", "Funcionando", "ok"),
+    ("Gmail", "Central de Avisos", "Funcionando", "ok"),
+    ("Google Agenda", "Central de Avisos", "Funcionando", "ok"),
+    ("Google Drive", "Central de Avisos", "Funcionando", "ok"),
+    ("Power BI", "Modelo e medidas", "Funcionando", "ok"),
+    ("PostgreSQL", "Tarefas e memória", "Funcionando", "ok"),
+    ("Obsidian", "Rotinas dos agentes", "Funcionando", "ok"),
+    ("Canva", "Artes e posts", "Funcionando", "ok"),
+    ("FFmpeg", "Edição de vídeo", "Funcionando", "ok"),
+    ("Notion", "Conector adicionado", "Conectado", "ok"),
+    ("Excel, Outlook, OneDrive", "Abre os programas", "Só abre", "open"),
+    ("WhatsApp, VS Code, GitHub", "Abre os programas", "Só abre", "open"),
+    ("SIGE (ERP)", "Integração planejada", "Em breve", "soon"),
+    ("CRM", "Integração planejada", "Em breve", "soon"),
+]
+
+JARVIS_FRASES = [
+    ("@financeiro, concilie o extrato de outubro", "ANALISTA FINANCEIRO"),
+    ("@dados, analise este CSV de vendas", "ANALISTA DE DADOS"),
+    ("Monte a planilha de contas a pagar no modelo da casa", "ARQUIVO .XLSX CRIADO"),
+    ("Lembre que a reunião com o cliente é na sexta", "GUARDADO NA MEMÓRIA"),
+    ("Abra a pasta Entregas", "PASTA ABERTA"),
+]
+
+# Print real do HUD 3.0: quando existir static/img/jarvis/hud.webp, a página mostra a imagem.
+JARVIS_HUD_IMG = "img/jarvis/hud.webp"
+
+
 def jarvis_page(request):
-    return render(request, "pages/jarvis.html", _contexto_modelo())
+    from django.contrib.staticfiles import finders
+
+    contexto = {
+        "jarvis_conexoes": [{"nome": n, "obs": o, "status": s, "tipo": t} for n, o, s, t in JARVIS_CONEXOES],
+        "jarvis_frases": [{"fala": f, "acao": a} for f, a in JARVIS_FRASES],
+        "JARVIS_HUD_IMG": JARVIS_HUD_IMG if finders.find(JARVIS_HUD_IMG) else "",
+    }
+    return render(request, "pages/jarvis.html", contexto)
 
 
 def python_page(request):

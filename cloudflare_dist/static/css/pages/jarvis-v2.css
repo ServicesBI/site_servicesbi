@@ -1,0 +1,221 @@
+/* =========================================================
+   ServicesBI 2.0 — Página do Jarvis (/jarvis/)
+   Base: esboço aprovado no canvas "ServicesBI — Página do Jarvis (esboço)".
+   Tema escuro = paleta do SIGE dark (padrão do site). Tema claro = bege, petróleo e laranja.
+   Margens laterais iguais às do hero da home: clamp(20px, 3vw, 58px).
+   ========================================================= */
+
+.jv {
+    --jv-bg: #F3EFE7;
+    --jv-bg-soft: #EBE5D9;
+    --jv-surface: #FFFFFF;
+    --jv-surface-2: #F8F5EF;
+    --jv-border: #E1D9CB;
+    --jv-border-strong: #D2C8B6;
+    --jv-title: #17545E;
+    --jv-body: #2B2B2B;
+    --jv-muted: #6B6B6B;
+    --jv-accent: #A9561A;          /* texto/botão */
+    --jv-accent-fill: #E0812F;     /* preenchimentos */
+    --jv-btn-bg: #17545E;
+    --jv-btn-text: #FFFFFF;
+    --jv-ring: rgba(23, 84, 94, 0.35);
+    --jv-ring-soft: rgba(23, 84, 94, 0.16);
+    --jv-glow: rgba(224, 129, 47, 0.28);
+    --jv-core-bg: radial-gradient(circle, #1F5D68, #17545E);
+    --jv-core-text: #F3EFE7;
+    --jv-us-bg: rgba(224, 129, 47, 0.08);
+    --jv-ok-bg: rgba(46, 125, 79, 0.12);   --jv-ok: #2E7D4F;
+    --jv-build-bg: rgba(183, 121, 31, 0.14); --jv-build: #8A5A12;
+    --jv-soon-bg: rgba(23, 84, 94, 0.10);  --jv-soon: #17545E;
+    --jv-open-bg: rgba(107, 107, 107, 0.12); --jv-open: #555555;
+    --jv-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+    --jv-pad: clamp(20px, 3vw, 58px);
+
+    background: var(--jv-bg);
+    color: var(--jv-body);
+    font-family: Inter, system-ui, sans-serif;
+}
+
+html.theme-dark .jv,
+body.theme-dark .jv {
+    --jv-bg: #0A1217;
+    --jv-bg-soft: #0D171D;
+    --jv-surface: #13222D;
+    --jv-surface-2: #0D171D;
+    --jv-border: rgba(127, 184, 207, 0.14);
+    --jv-border-strong: #274151;
+    --jv-title: #E3EEF3;
+    --jv-body: #9FB9C6;
+    --jv-muted: #86A3B1;
+    --jv-accent: #7FB8CF;
+    --jv-accent-fill: #4A8BA8;
+    --jv-btn-bg: #7FB8CF;
+    --jv-btn-text: #0A1217;
+    --jv-ring: rgba(127, 184, 207, 0.45);
+    --jv-ring-soft: rgba(127, 184, 207, 0.16);
+    --jv-glow: rgba(74, 139, 168, 0.35);
+    --jv-core-bg: radial-gradient(circle, #1F3340, #0D171D);
+    --jv-core-text: #E3EEF3;
+    --jv-us-bg: rgba(74, 139, 168, 0.08);
+    --jv-ok-bg: rgba(48, 208, 141, 0.12);  --jv-ok: #5FE0A8;
+    --jv-build-bg: rgba(229, 181, 103, 0.12); --jv-build: #E5B567;
+    --jv-soon-bg: rgba(127, 184, 207, 0.10); --jv-soon: #A3D0E0;
+    --jv-open-bg: rgba(159, 185, 198, 0.10); --jv-open: #B4C9D3;
+}
+
+/* ---------- Base ---------- */
+.jv-wrap { padding-inline: var(--jv-pad); }
+.jv-mono { font-family: var(--jv-mono); }
+.jv-muted { color: var(--jv-muted); }
+.jv-eyebrow { margin: 0; font: 500 12px var(--jv-mono); letter-spacing: 1.6px; text-transform: uppercase; color: var(--jv-accent); }
+.jv-h2 { margin: 10px 0 0; font: 600 clamp(1.9rem, 3.2vw, 2.75rem)/1.1 Inter, sans-serif; letter-spacing: -1px; color: var(--jv-title); }
+.jv-h2 em, .jv-hero h1 em { font-style: normal; color: var(--jv-accent); }
+.jv-lead { margin: 16px 0 0; max-width: 640px; font-size: 1.0625rem; line-height: 1.65; color: var(--jv-body); }
+.jv-center { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.jv-center .jv-lead { margin-inline: auto; }
+
+.jv-sec { padding-block: clamp(64px, 8vw, 96px); border-top: 1px solid var(--jv-border); }
+.jv-sec--soft { background: var(--jv-bg-soft); }
+
+.jv-card { background: var(--jv-surface); border: 1px solid var(--jv-border); border-radius: 14px; }
+
+.jv-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font: 500 11px var(--jv-mono); letter-spacing: 0.4px; text-transform: uppercase; white-space: nowrap; }
+.jv-chip--ok { background: var(--jv-ok-bg); color: var(--jv-ok); }
+.jv-chip--build { background: var(--jv-build-bg); color: var(--jv-build); }
+.jv-chip--soon { background: var(--jv-soon-bg); color: var(--jv-soon); }
+.jv-chip--open { background: var(--jv-open-bg); color: var(--jv-open); }
+
+.jv-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.jv-actions--center { justify-content: center; }
+.jv-btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; transition: filter 160ms ease, border-color 160ms ease; }
+.jv-btn:hover { text-decoration: none; }
+.jv-btn--primary { background: var(--jv-btn-bg); color: var(--jv-btn-text); }
+.jv-btn--primary:hover { filter: brightness(1.1); color: var(--jv-btn-text); }
+.jv-btn--outline { border: 1px solid var(--jv-border-strong); color: var(--jv-title); }
+.jv-btn--outline:hover { border-color: var(--jv-accent); color: var(--jv-title); }
+
+.jv-grid { display: grid; gap: 18px; margin-top: 40px; }
+.jv-grid--4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.jv-grid--3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.jv-grid--con { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+
+/* ---------- 1. Abertura (mesma geometria do hero da home) ---------- */
+.jv-hero { overflow-x: clip; background: radial-gradient(ellipse 55% 70% at 75% 45%, var(--jv-glow), transparent 70%), var(--jv-bg); }
+.jv-hero__grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 56px clamp(40px, 4vw, 80px); padding-block: 88px 72px; }
+.jv-hero__copy { flex: 1.25 1 520px; min-width: 0; }
+.jv-hero__top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.jv-hero h1 { margin: 18px 0 0; font-size: clamp(2.4rem, 3.7vw, 3.1rem); line-height: 1.06; letter-spacing: -1.6px; font-weight: 600; color: var(--jv-title); max-width: 16em; }
+.jv-hero .jv-lead { max-width: 560px; font-size: 18px; }
+.jv-hero__note { margin: 22px 0 0; font: 400 12px var(--jv-mono); color: var(--jv-muted); }
+.jv-hero__visual { flex: 1 1 380px; min-width: 0; display: flex; justify-content: center; }
+
+/* Núcleo (reator) */
+.jv-core { position: relative; width: min(440px, 82vw); aspect-ratio: 1 / 1; }
+.jv-core__ring { position: absolute; border-radius: 50%; }
+.jv-core__ring--1 { inset: 0; border: 1px solid var(--jv-ring-soft); }
+.jv-core__ring--2 { inset: 9%; border: 1px dashed var(--jv-ring); animation: jv-gira 60s linear infinite; }
+.jv-core__ring--3 { inset: 22%; border: 1px solid var(--jv-ring); box-shadow: 0 0 60px var(--jv-glow), inset 0 0 40px var(--jv-glow); animation: jv-pulsa 4s ease-in-out infinite; }
+.jv-core__center { position: absolute; inset: 34%; border-radius: 50%; background: var(--jv-core-bg); border: 1px solid var(--jv-accent-fill); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.jv-core__name { font: 500 15px var(--jv-mono); letter-spacing: 4px; color: var(--jv-core-text); }
+.jv-core__status { font: 500 10px var(--jv-mono); letter-spacing: 1.4px; color: #5FE0A8; }
+.jv-core__tag { position: absolute; padding: 0 8px; background: var(--jv-bg); font: 500 11px var(--jv-mono); letter-spacing: 1.2px; color: var(--jv-accent); }
+
+/* Reator do Jarvis + plataforma da garagem: só no tema escuro (no claro fica o .jv-core acima) */
+.jv-reator { display: none; position: relative; width: min(520px, 90vw); aspect-ratio: 1 / 1.08; }
+html.theme-dark .jv-reator, body.theme-dark .jv-reator { display: block; }
+html.theme-dark .jv-core, body.theme-dark .jv-core { display: none; }
+.jv-reator__floor { position: absolute; left: 50%; bottom: 2%; width: 128%; transform: translateX(-50%); pointer-events: none; }
+.jv-reator__floor img { display: block; width: 100%; height: auto; }
+.jv-reator__pulse {
+    position: absolute; left: 50%; bottom: 9%; width: 70%; height: 11%; transform: translateX(-50%); border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(160, 240, 255, 0.55) 0%, rgba(40, 190, 255, 0.28) 30%, transparent 70%);
+    mix-blend-mode: screen; filter: blur(6px); pointer-events: none;
+    animation: jv-respira 4s ease-in-out infinite;
+}
+.jv-reator__core { position: absolute; left: 50%; top: 44%; width: 84%; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-items: center; }
+.jv-reator__core canvas { position: absolute; inset: -6%; width: 112%; height: 112%; }
+.jv-reator__text { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; pointer-events: none; }
+.jv-reator__k { font: 600 12px Rajdhani, sans-serif; letter-spacing: 0.45em; padding-left: 0.45em; color: #cfeefc; text-shadow: 0 0 8px rgba(80, 220, 255, 0.9), 0 0 24px rgba(0, 170, 255, 0.6); }
+.jv-reator__n { font: 500 clamp(20px, 3vw, 44px)/1.2 Orbitron, sans-serif; letter-spacing: 0.32em; padding-left: 0.32em; color: #fff; text-shadow: 0 0 14px #7fe3ff, 0 0 32px #38d6ff; }
+.jv-reator__s { margin-top: 12px; font: 700 11px Rajdhani, sans-serif; letter-spacing: 0.4em; padding-left: 0.4em; color: #5FE0A8; }
+@keyframes jv-respira {
+    0%, 100% { opacity: 0.35; transform: translateX(-50%) scale(0.96); }
+    50% { opacity: 0.85; transform: translateX(-50%) scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) { .jv-reator__pulse { animation: none; opacity: 0.5; } }
+
+@keyframes jv-gira { to { transform: rotate(360deg); } }
+@keyframes jv-pulsa { 50% { box-shadow: 0 0 90px var(--jv-glow), inset 0 0 55px var(--jv-glow); } }
+@media (prefers-reduced-motion: reduce) { .jv-core__ring { animation: none !important; } }
+
+/* ---------- 2. Roteador / chat ---------- */
+.jv-split { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; }
+.jv-split__text { flex: 1 1 380px; min-width: 0; }
+.jv-chat { flex: 1 1 520px; min-width: 0; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.jv-chat__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 1.2px; }
+.jv-chat__user { align-self: flex-end; max-width: 86%; padding: 12px 16px; border-radius: 14px 14px 4px 14px; background: var(--jv-title); color: var(--jv-bg); font-size: 15px; line-height: 1.5; }
+html.theme-dark .jv-chat__user, body.theme-dark .jv-chat__user { background: #1F3340; color: #E3EEF3; }
+.jv-chat__who { font-size: 12px; color: var(--jv-accent); }
+.jv-chat__bot { max-width: 92%; padding: 14px 16px; border-radius: 14px 14px 14px 4px; background: var(--jv-surface-2); border: 1px solid var(--jv-border-strong); color: var(--jv-title); font-size: 15px; line-height: 1.55; }
+.jv-chat__kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.jv-kpi { padding: 12px 14px; border-radius: 10px; background: var(--jv-surface-2); border: 1px solid var(--jv-border); min-width: 0; }
+.jv-kpi__label { font: 500 10.5px var(--jv-mono); letter-spacing: 1px; color: var(--jv-muted); }
+.jv-kpi__value { margin-top: 4px; font-weight: 600; color: var(--jv-title); overflow-wrap: anywhere; }
+.jv-kpi__value--warn { font-size: 24px; color: var(--jv-build); }
+.jv-kpi__value--file { font-size: 16px; }
+
+/* ---------- 3. Prova ---------- */
+.jv-proof { padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.jv-proof .jv-chip { align-self: flex-start; }
+.jv-proof h3 { margin: 4px 0 0; font-size: 19px; font-weight: 600; color: var(--jv-title); }
+.jv-proof p { margin: 0; font-size: 15px; line-height: 1.6; }
+
+/* ---------- 4. Central de comando ---------- */
+.jv-hud { margin: 40px 0 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--jv-border-strong); box-shadow: 0 30px 80px var(--jv-glow); }
+.jv-hud img { display: block; width: 100%; height: auto; }
+.jv-hud__cards { margin-top: 18px; }
+.jv-mini { padding: 16px 18px; }
+.jv-mini__label { font: 500 11px var(--jv-mono); letter-spacing: 1.2px; color: var(--jv-accent); }
+.jv-mini__text { margin-top: 6px; font-size: 14px; }
+
+/* ---------- 5. Comparação ---------- */
+.jv-table-wrap { margin-top: 36px; overflow-x: auto; }
+.jv-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 15px; }
+.jv-table thead th { padding: 18px 22px; text-align: left; font: 500 11px var(--jv-mono); letter-spacing: 1.2px; text-transform: uppercase; color: var(--jv-muted); border-bottom: 1px solid var(--jv-border-strong); }
+.jv-table thead th.jv-table__us { color: var(--jv-accent); }
+.jv-table tbody th { padding: 16px 22px; text-align: left; font: 500 12px var(--jv-mono); letter-spacing: 0.8px; text-transform: uppercase; color: var(--jv-title); }
+.jv-table td { padding: 16px 22px; }
+.jv-table tbody tr + tr > * { border-top: 1px solid var(--jv-border); }
+.jv-table .jv-table__us { background: var(--jv-us-bg); }
+.jv-table td.jv-table__us { color: var(--jv-title); }
+
+/* ---------- 6. Conexões ---------- */
+.jv-con { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.jv-con__txt { min-width: 0; }
+.jv-con__nome { font-size: 15px; font-weight: 600; color: var(--jv-title); }
+.jv-con__obs { margin-top: 2px; font-size: 12.5px; color: var(--jv-muted); }
+
+/* ---------- 7. Frases ---------- */
+.jv-frases { margin-top: 32px; display: flex; flex-direction: column; }
+.jv-frase { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 18px 4px; border-bottom: 1px solid var(--jv-border); }
+.jv-frase__fala { font-size: clamp(17px, 1.6vw, 21px); font-weight: 500; color: var(--jv-title); }
+.jv-frase__acao { font-size: 11.5px; letter-spacing: 1px; color: var(--jv-accent); }
+
+/* ---------- 8. Evolução ---------- */
+.jv-evo { padding: 24px; }
+.jv-evo--ok { border-color: var(--jv-ok); }
+.jv-evo--build { border-color: var(--jv-build); }
+.jv-evo ul { margin: 16px 0 0; padding-left: 18px; font-size: 15px; line-height: 1.9; }
+
+/* ---------- 9. Chamada final ---------- */
+.jv-final { background: radial-gradient(ellipse 55% 80% at 50% 100%, var(--jv-glow), transparent 70%), var(--jv-bg-soft); }
+.jv-final__quem { margin: 14px 0 0; max-width: 640px; font-size: 16px; line-height: 1.65; }
+.jv-final__quem strong { color: var(--jv-title); }
+.jv-final__title { margin-top: 44px; }
+
+@media (max-width: 640px) {
+    .jv-hero__grid { padding-block: 56px 48px; }
+    .jv-core__tag { font-size: 9.5px; letter-spacing: 0.8px; }
+    .jv-chat__kpis { grid-template-columns: 1fr; }
+}

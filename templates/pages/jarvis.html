@@ -1,6 +1,250 @@
-{% extends "pages/modelo_consultoria.html" %}
-{# Página baseada no modelo da Consultoria Financeira. A versão anterior está em pages/antigas/jarvis.html. #}
+{% extends "base.html" %}
+{# Página do Jarvis (ServicesBI 2.0). Conteúdo do esboço aprovado no canvas "ServicesBI — Página do Jarvis (esboço)", #}
+{# estrutura inspirada em jarvis.lucasvictor.ai. Listas (conexões e frases) em apps/pages/views.py. Estilo em css/pages/jarvis-v2.css. #}
+{% load static %}
 
-{% block title %}Jarvis | ServicesBI{% endblock %}
-{% block meta_description %}Jarvis ServicesBI — assistente operacional com 12 agentes de IA, terminal inteligente, comandos por voz, Mega Brain, integração com Claude e Codex, automação local e memória técnica.{% endblock %}
-{% block schema %}{% endblock schema %}
+{% block title %}Jarvis | Assistente de IA da ServicesBI{% endblock %}
+{% block meta_description %}Jarvis, o assistente operacional da ServicesBI: um time de agentes de IA que concilia extratos, analisa dados, monta planilhas Excel e modelos de Power BI. Entre na lista de espera.{% endblock %}
+{% block og_title %}Jarvis | Assistente de IA da ServicesBI{% endblock %}
+{% block og_description %}Um time de agentes de IA trabalhando nas rotinas da empresa: conciliação, dados, Excel e Power BI. Lista de espera aberta.{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Rajdhani:wght@600;700&display=swap">
+<link rel="stylesheet" href="{% static 'css/pages/jarvis-v2.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/jarvis-reator.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+<div class="jv">
+
+<!-- 1. Abertura -->
+<section class="jv-hero" aria-labelledby="jv-hero-title">
+    <div class="jv-wrap jv-hero__grid">
+        <div class="jv-hero__copy">
+            <div class="jv-hero__top">
+                <p class="jv-eyebrow">Jarvis 3.0 · Assistente operacional</p>
+                <span class="jv-chip jv-chip--build">Em desenvolvimento</span>
+            </div>
+            <h1 id="jv-hero-title">Um time de agentes de IA trabalhando <em>nas rotinas da empresa.</em></h1>
+            <p class="jv-lead">O Jarvis recebe o pedido por chat ou voz, escolhe o agente especialista certo e entrega o resultado: conciliação, análise de dados, planilha, modelo de Power BI. Ele roda no computador da empresa, com memória própria.</p>
+            <div class="jv-actions">
+                <a class="jv-btn jv-btn--primary" href="{{ WA_JARVIS }}" target="_blank" rel="noopener noreferrer">Entrar na lista de espera →</a>
+                <a class="jv-btn jv-btn--outline" href="#prova">Ver o que ele já faz</a>
+            </div>
+            <p class="jv-hero__note">Feito pela ServicesBI · usado hoje na própria operação</p>
+        </div>
+
+        <div class="jv-hero__visual" aria-hidden="true">
+            {# Tema escuro: reator do Jarvis 3.0 (js/jarvis-reator.js) sobre a plataforma da garagem (img/jarvis/jarvis-plataforma.webp) #}
+            <div class="jv-reator">
+                <div class="jv-reator__floor"><img src="{% static 'img/jarvis/jarvis-plataforma.webp' %}" alt="" width="1272" height="151"></div>
+                <div class="jv-reator__pulse"></div>
+                <div class="jv-reator__core">
+                    <canvas id="jv-reator-canvas"></canvas>
+                    <div class="jv-reator__text">
+                        <span class="jv-reator__k">AI CORE</span>
+                        <span class="jv-reator__n">JARVIS</span>
+                        <span class="jv-reator__k">SERVICESBI</span>
+                        <span class="jv-reator__s">● ONLINE</span>
+                    </div>
+                </div>
+            </div>
+            {# Tema claro: núcleo simples (por enquanto) #}
+            <div class="jv-core">
+                <div class="jv-core__ring jv-core__ring--1"></div>
+                <div class="jv-core__ring jv-core__ring--2"></div>
+                <div class="jv-core__ring jv-core__ring--3"></div>
+                <div class="jv-core__center">
+                    <span class="jv-core__name">JARVIS</span>
+                    <span class="jv-core__status">● ONLINE</span>
+                </div>
+                <span class="jv-core__tag" style="left:50%; top:2%; transform:translateX(-50%);">FINANCEIRO</span>
+                <span class="jv-core__tag" style="right:-2%; top:30%;">DADOS</span>
+                <span class="jv-core__tag" style="right:2%; bottom:22%;">POWER BI</span>
+                <span class="jv-core__tag" style="left:50%; bottom:2%; transform:translateX(-50%);">PLANILHAS</span>
+                <span class="jv-core__tag" style="left:0; bottom:22%;">VÍDEO</span>
+                <span class="jv-core__tag" style="left:-2%; top:30%;">CANVA</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Uma pergunta, o agente certo -->
+<section class="jv-sec" aria-labelledby="jv-roteador-title">
+    <div class="jv-wrap jv-split">
+        <div class="jv-split__text">
+            <p class="jv-eyebrow">Roteador · Especialistas</p>
+            <h2 class="jv-h2" id="jv-roteador-title">Você pede. Ele chama <em>o especialista certo.</em></h2>
+            <p class="jv-lead">O Jarvis tem 11 agentes, cada um com sua rotina. O roteador escolhe quem atende pelo nome do agente (@financeiro) ou por palavra-chave, e a tela mostra quem está trabalhando.</p>
+        </div>
+        <div class="jv-card jv-chat">
+            <div class="jv-chat__head">
+                <span class="jv-mono jv-muted">JARVIS · CANAL ATIVO</span>
+                <span class="jv-chip jv-chip--soon">Exemplo com dados fictícios</span>
+            </div>
+            <div class="jv-chat__user">@financeiro concilie o extrato de outubro com o contas a pagar</div>
+            <div class="jv-mono jv-chat__who">▸ JARVIS · ANALISTA FINANCEIRO</div>
+            <div class="jv-chat__bot">Conciliação pronta. Encontrei 4 divergências entre o extrato e o contas a pagar. Separei cada uma com o valor e a data.</div>
+            <div class="jv-chat__kpis">
+                <div class="jv-kpi"><div class="jv-kpi__label">DIVERGÊNCIAS</div><div class="jv-kpi__value jv-kpi__value--warn">4 de 4</div></div>
+                <div class="jv-kpi"><div class="jv-kpi__label">ARQUIVO</div><div class="jv-kpi__value jv-kpi__value--file">conciliacao_out.xlsx</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Prova: testado em uso real -->
+<section class="jv-sec jv-sec--soft" id="prova" aria-labelledby="jv-prova-title">
+    <div class="jv-wrap">
+        <p class="jv-eyebrow">Testado no uso real</p>
+        <h2 class="jv-h2" id="jv-prova-title">O que já <em>entregou resultado.</em></h2>
+        <p class="jv-lead">Sem promessa: estes são os agentes que já foram testados em tarefas reais, com o resultado conferido.</p>
+        <div class="jv-grid jv-grid--4">
+            <article class="jv-card jv-proof">
+                <span class="jv-chip jv-chip--ok">Testado</span>
+                <h3>Analista Financeiro</h3>
+                <p>Conciliação de teste com nota 10: achou as 4 divergências.</p>
+            </article>
+            <article class="jv-card jv-proof">
+                <span class="jv-chip jv-chip--ok">Testado</span>
+                <h3>Analista de Dados + Power BI</h3>
+                <p>Montou o modelo completo: 5 tabelas, relacionamentos, 16 medidas e a conferência de 2024 e 2025.</p>
+            </article>
+            <article class="jv-card jv-proof">
+                <span class="jv-chip jv-chip--ok">Testado</span>
+                <h3>Planilhas Excel</h3>
+                <p>Cria o arquivo .xlsx no modelo da casa, com tabelas dinâmicas e gráfico.</p>
+            </article>
+            <article class="jv-card jv-proof">
+                <span class="jv-chip jv-chip--ok">Testado</span>
+                <h3>Roteador do Jarvis</h3>
+                <p>Escolhe o agente certo para cada pedido, sem custo extra de IA.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- 4. Central de comando -->
+<section class="jv-sec" aria-labelledby="jv-hud-title">
+    <div class="jv-wrap">
+        <div class="jv-center">
+            <p class="jv-eyebrow">HUD 3.0 · Central de comando</p>
+            <h2 class="jv-h2" id="jv-hud-title">Uma tela que mostra <em>só dados reais.</em></h2>
+            <p class="jv-lead">Avisos do Gmail, da Agenda e do Drive, tarefas, memória, voz e o agente que está trabalhando, tudo no mesmo painel.</p>
+        </div>
+        {% if JARVIS_HUD_IMG %}
+        {# Print real do HUD: salvar em static/img/jarvis/hud.webp (16:9) e ele aparece aqui sozinho. #}
+        <figure class="jv-hud">
+            <img src="{% static JARVIS_HUD_IMG %}" alt="Central de comando do Jarvis 3.0 com o reator ao centro" loading="lazy">
+        </figure>
+        {% endif %}
+        <div class="jv-grid jv-grid--4 jv-hud__cards">
+            <div class="jv-card jv-mini"><div class="jv-mini__label">CENTRAL DE AVISOS</div><div class="jv-mini__text">Gmail, Agenda e Drive</div></div>
+            <div class="jv-card jv-mini"><div class="jv-mini__label">MEMÓRIA</div><div class="jv-mini__text">"Lembre que…" e "esqueça que…"</div></div>
+            <div class="jv-card jv-mini"><div class="jv-mini__label">VOZ</div><div class="jv-mini__text">Conversa falada em tempo real</div></div>
+            <div class="jv-card jv-mini"><div class="jv-mini__label">EXECUTORES</div><div class="jv-mini__text">Claude Code, com o Codex de reserva</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. Comparação -->
+<section class="jv-sec jv-sec--soft" aria-labelledby="jv-dif-title">
+    <div class="jv-wrap">
+        <p class="jv-eyebrow">A diferença</p>
+        <h2 class="jv-h2" id="jv-dif-title">Não é <em>só um chat.</em></h2>
+        <div class="jv-card jv-table-wrap">
+            <table class="jv-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Critério</th>
+                        <th scope="col">IA de chat comum</th>
+                        <th scope="col" class="jv-table__us">Jarvis</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Especialistas</th><td>Um assistente genérico para tudo.</td><td class="jv-table__us">11 agentes, cada um com sua rotina.</td></tr>
+                    <tr><th scope="row">Entrega</th><td>Responde em texto.</td><td class="jv-table__us">Gera o arquivo: planilha, modelo de Power BI, vídeo, arte no Canva.</td></tr>
+                    <tr><th scope="row">Memória</th><td>Esquece a cada conversa.</td><td class="jv-table__us">Guarda tarefas e memória em banco de dados próprio.</td></tr>
+                    <tr><th scope="row">Avisos</th><td>Espera você perguntar.</td><td class="jv-table__us">Central de Avisos com e-mail, agenda e arquivos.</td></tr>
+                    <tr><th scope="row">Onde roda</th><td>No servidor de outra empresa.</td><td class="jv-table__us">No computador da empresa, com os logins dela.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- 6. Conexões -->
+<section class="jv-sec" aria-labelledby="jv-con-title">
+    <div class="jv-wrap">
+        <p class="jv-eyebrow">Conexões</p>
+        <h2 class="jv-h2" id="jv-con-title">Ligado às ferramentas <em>que a empresa já usa.</em></h2>
+        <p class="jv-lead">Cada selo mostra o estado real: funcionando, só abre o programa, ou em breve.</p>
+        <div class="jv-grid jv-grid--con">
+            {% for c in jarvis_conexoes %}
+            <div class="jv-card jv-con">
+                <div class="jv-con__txt"><div class="jv-con__nome">{{ c.nome }}</div><div class="jv-con__obs">{{ c.obs }}</div></div>
+                <span class="jv-chip jv-chip--{{ c.tipo }}">{{ c.status }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- 7. Converse -->
+<section class="jv-sec jv-sec--soft" aria-labelledby="jv-voz-title">
+    <div class="jv-wrap">
+        <p class="jv-eyebrow">Chat e voz</p>
+        <h2 class="jv-h2" id="jv-voz-title">Fale como fala <em>com a equipe.</em></h2>
+        <div class="jv-frases">
+            {% for f in jarvis_frases %}
+            <div class="jv-frase">
+                <span class="jv-frase__fala">"{{ f.fala }}"</span>
+                <span class="jv-mono jv-frase__acao">▸ {{ f.acao }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- 8. Evolução -->
+<section class="jv-sec" aria-labelledby="jv-evo-title">
+    <div class="jv-wrap">
+        <p class="jv-eyebrow">Evolução</p>
+        <h2 class="jv-h2" id="jv-evo-title">Em construção, <em>à vista.</em></h2>
+        <p class="jv-lead">O Jarvis evolui toda semana. Quem entra na lista de espera acompanha cada etapa.</p>
+        <div class="jv-grid jv-grid--3">
+            <div class="jv-card jv-evo jv-evo--ok">
+                <span class="jv-chip jv-chip--ok">Hoje</span>
+                <ul><li>Roteador com 11 agentes</li><li>Financeiro, Dados, Excel e Power BI testados</li><li>Memória, voz e Central de Avisos</li></ul>
+            </div>
+            <div class="jv-card jv-evo jv-evo--build">
+                <span class="jv-chip jv-chip--build">Agora</span>
+                <ul><li>Jarvis Mestre executando planos em etapas</li><li>Power BI entregando as páginas visuais</li><li>Voz mais estável</li></ul>
+            </div>
+            <div class="jv-card jv-evo">
+                <span class="jv-chip jv-chip--soon">Depois</span>
+                <ul><li>Integração com o SIGE (ERP) e CRM</li><li>Operações enviando e-mail e WhatsApp</li><li>Marketing publicando nas redes</li></ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 9. Quem constrói + chamada final -->
+<section class="jv-sec jv-sec--soft jv-final" aria-labelledby="jv-cta-title">
+    <div class="jv-wrap jv-center">
+        <p class="jv-eyebrow">Quem constrói</p>
+        <p class="jv-final__quem">O Jarvis é desenvolvido por <strong>Leles Júnior</strong>, fundador da ServicesBI, formado em Gestão Financeira e Análise de Dados, e já é usado na operação da própria consultoria.</p>
+        <h2 class="jv-h2 jv-final__title" id="jv-cta-title">Quer o Jarvis <em>na sua empresa?</em></h2>
+        <p class="jv-lead">Entre na lista de espera. Você recebe as novidades e é avisado quando abrir para novas empresas.</p>
+        <div class="jv-actions jv-actions--center">
+            <a class="jv-btn jv-btn--primary" href="{{ WA_JARVIS }}" target="_blank" rel="noopener noreferrer">Entrar na lista de espera →</a>
+            <a class="jv-btn jv-btn--outline" href="{{ WA_GERAL }}" target="_blank" rel="noopener noreferrer">Falar com o Leles no WhatsApp</a>
+        </div>
+    </div>
+</section>
+
+</div>
+{% endblock %}

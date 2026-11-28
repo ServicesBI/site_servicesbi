@@ -71,6 +71,25 @@ body > header > nav a {
     font-weight: 600;
 }
 
+/* Jarvis no menu: selo "IA" de destaque (carro-chefe) */
+.site-nav__jarvis {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.site-nav__badge {
+    padding: 1px 6px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    color: var(--color-accent);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+}
+
 .site-nav a:hover,
 body > header > nav a:hover {
     color: var(--color-accent);
@@ -90,6 +109,32 @@ body > header button {
 
 .theme-toggle {
     justify-self: end;
+}
+
+/* Botões da direita do cabeçalho: WhatsApp (bolinha) + tema */
+.site-header__tools {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.header-wa {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #25D366;
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: filter 160ms ease, transform 160ms ease;
+}
+
+.header-wa:hover {
+    color: #FFFFFF;
+    filter: brightness(1.08);
+    transform: scale(1.06);
 }
 
 .theme-toggle:hover,
