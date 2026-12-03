@@ -21,6 +21,7 @@ def site(request):
         "WA_DIAGNOSTICO": _wa("Olá Leles, vi o site da ServicesBI e gostaria de agendar o diagnóstico financeiro gratuito."),
         "WA_PLANILHA": _wa("Olá Leles, vi o site da ServicesBI e gostaria de receber a planilha gratuita de fluxo de caixa projetado."),
         "WA_JARVIS": _wa("Olá Leles, vi o site da ServicesBI e quero entrar na lista de espera do Jarvis."),
+        "JARVIS_APP_URL": "https://jarvis.servicesbi.com.br/",  # Jarvis online (login no próprio Jarvis)
         "EMAIL_CONTATO": "servicesbi.ltda@gmail.com",
         "LINKEDIN_URL": "https://www.linkedin.com/in/jrleles/",
         # Central de comando (clique no logo): só no PC, nunca no site publicado.

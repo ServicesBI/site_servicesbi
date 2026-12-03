@@ -107,6 +107,7 @@ body.theme-dark .jv {
 .jv-hero__top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .jv-hero h1 { margin: 18px 0 0; font-size: clamp(2.4rem, 3.7vw, 3.1rem); line-height: 1.06; letter-spacing: -1.6px; font-weight: 600; color: var(--jv-title); max-width: 16em; }
 .jv-hero .jv-lead { max-width: 560px; font-size: 18px; }
+.jv-hero__acesso { display: flex; align-items: center; gap: 6px; margin: 12px 0 0; font-size: 13px; color: var(--jv-muted); }
 .jv-hero__note { margin: 22px 0 0; font: 400 12px var(--jv-mono); color: var(--jv-muted); }
 .jv-hero__visual { flex: 1 1 380px; min-width: 0; display: flex; justify-content: center; }
 
