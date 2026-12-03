@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+
+
+
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Login - Jarvis ServicesBI</title>
+    <link rel="icon" href="/static/img/brand/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/img/brand/favicon-32.png">
+    <link rel="apple-touch-icon" href="/static/img/brand/apple-touch-icon.png">
+    <style>
+        html, body { margin: 0; height: 100%; overflow: hidden; background: #07111F; }
+        iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #07111F; }
+    </style>
+</head>
+<body>
+    <iframe id="jarvis" title="Jarvis" src="https://jarvis.servicesbi.com.br/login.html?site=1"
+            allow="microphone; camera; autoplay; clipboard-read; clipboard-write; fullscreen; display-capture"></iframe>
+    <script>
+        (function () {
+            var JARVIS = new URL("https://jarvis.servicesbi.com.br/").origin, MODO = "login";
+            addEventListener("message", function (e) {
+                if (e.origin !== JARVIS || !e.data || typeof e.data.jarvis !== "string") return;
+                if (e.data.jarvis === "logado" && MODO === "login") location.replace("/jarvis_online/");
+                if (e.data.jarvis === "login" && MODO === "online") location.replace("/login_jarvis/");
+            });
+            var quadro = document.getElementById("jarvis");
+            quadro.addEventListener("load", function () { quadro.focus(); });
+        })();
+    </script>
+</body>
+</html>

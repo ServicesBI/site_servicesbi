@@ -11,6 +11,8 @@ PAGES = [
     ("/sobre/", "sobre/index.html"),
     ("/sige-servicesbi/", "sige-servicesbi/index.html"),
     ("/jarvis/", "jarvis/index.html"),
+    ("/login_jarvis/", "login_jarvis/index.html"),
+    ("/jarvis_online/", "jarvis_online/index.html"),
     ("/python/", "python/index.html"),
     ("/power-bi/", "power-bi/index.html"),
     ("/produtos/", "produtos/index.html"),

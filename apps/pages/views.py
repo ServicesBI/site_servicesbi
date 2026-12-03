@@ -440,6 +440,18 @@ JARVIS_FRASES = [
 JARVIS_HUD_IMG = "img/jarvis/hud.webp"
 
 
+def jarvis_login_page(request):
+    """/login_jarvis/: a tela de login do Jarvis online, num quadro (endereço fica servicesbi.com.br)."""
+    return render(request, "pages/jarvis_quadro.html",
+                  {"titulo": "Login - Jarvis ServicesBI", "caminho": "login.html?site=1", "modo": "login"})
+
+
+def jarvis_online_page(request):
+    """/jarvis_online/: o HUD do Jarvis online, num quadro. Sem sessão, o Jarvis manda voltar ao login."""
+    return render(request, "pages/jarvis_quadro.html",
+                  {"titulo": "Jarvis online - ServicesBI", "caminho": "navegador.html", "modo": "online"})
+
+
 def jarvis_page(request):
     from django.contrib.staticfiles import finders
 
