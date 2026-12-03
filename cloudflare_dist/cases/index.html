@@ -717,12 +717,20 @@
             /* dashboard em HTML do site (modelos/): abre no mesmo tema do site */
             if (embed.indexOf("/modelos/") === 0) embed = new URL(embed + (escuro ? "" : "?tema=claro"), location.href).href;
             img.hidden = true; live.hidden = false; abrir.hidden = false; abrir.href = embed;
+            live.classList.toggle("is-html", embed.indexOf("/modelos/") > -1);
             ifr.title = "Dashboard interativo: " + nome; if (ifr.src !== embed) ifr.src = embed;
         } else {
             live.hidden = true; abrir.hidden = true; img.hidden = false;
             img.src = escuro ? a.getAttribute("data-zoom-escuro") : a.getAttribute("data-zoom"); img.alt = "Dashboard: " + nome;
         }
-        dlg.showModal(); }); });
+        dlg.showModal(); escala(); }); });
+    /* dashboard em HTML: desenhado em 1600px e reduzido para caber; em tela estreita (celular) fica no layout próprio */
+    function escala() {
+        var w = live.clientWidth, s = live.classList.contains("is-html") && !live.hidden && w >= 700 ? w / 1600 : 1;
+        /* estilo direto no iframe (e não no CSS), para valer mesmo com o CSS antigo em cache */
+        ifr.style.cssText = s < 1 ? "inset:0 auto auto 0;width:1600px;height:" + (live.clientHeight / s) + "px;transform:scale(" + s + ");transform-origin:0 0" : "";
+    }
+    window.addEventListener("resize", function () { if (dlg.open) escala(); });
     dlg.querySelector(".hv-zoom__x").addEventListener("click", function () { dlg.close(); });
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
 })();
