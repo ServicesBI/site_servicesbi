@@ -173,6 +173,8 @@
         var escuro = document.documentElement.classList.contains("theme-dark"), embed = a.getAttribute("data-embed"), nome = a.getAttribute("data-zoom-titulo");
         tit.textContent = nome;
         if (embed) {
+            /* dashboard em HTML do site (modelos/): abre no mesmo tema do site */
+            if (embed.indexOf("/modelos/") === 0) embed = new URL(embed + (escuro ? "" : "?tema=claro"), location.href).href;
             img.hidden = true; live.hidden = false; abrir.hidden = false; abrir.href = embed;
             ifr.title = "Dashboard interativo: " + nome; if (ifr.src !== embed) ifr.src = embed;
         } else {

@@ -64,6 +64,16 @@ class Command(BaseCommand):
         shutil.copytree(static_src, dist / "static")
         self.stdout.write("  static/ -> cloudflare_dist/static/\n")
 
+        # Modelos prontos (HTML que não passa pelo Django), servidos como estão.
+        # Dashboards: modelos/dashboards/<assunto>/index.html; o 2º do mesmo assunto em <assunto>/v2/, o 3º em v3/...
+        modelos_src: Path = settings.BASE_DIR / "modelos"
+        if modelos_src.is_dir():
+            shutil.copytree(modelos_src, dist / "modelos")
+            paginas = sorted(p.relative_to(modelos_src).as_posix() for p in modelos_src.rglob("index.html"))
+            for pagina in paginas:
+                self.stdout.write(f"  modelos/{pagina}")
+            self.stdout.write(f"  modelos/ -> cloudflare_dist/modelos/ ({len(paginas)} pagina(s))\n")
+
         self.stdout.write("=== Relatório final ===\n")
         for status, url, path in results:
             self.stdout.write(f"  {status}  {url:30s}  ->  cloudflare_dist/{path}")

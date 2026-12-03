@@ -440,6 +440,18 @@
             </span>
         </a>
         
+        <a class="hv-folder hv-folder--grid" href="/modelos/dashboards/compras/" data-zoom="/static/img/powerbi/dashboards/compras.webp" data-zoom-escuro="/static/img/powerbi/dashboards/compras-escuro.webp" data-zoom-titulo="Dashboard de Compras" data-embed="/modelos/dashboards/compras/" style="--img-claro: url('/static/img/powerbi/dashboards/compras.webp'); --img-escuro: url('/static/img/powerbi/dashboards/compras-escuro.webp');">
+            <span class="hv-folder__back" aria-hidden="true"></span><span class="hv-folder__tab" aria-hidden="true"></span>
+            <span class="hv-folder__sheet hv-folder__sheet--img" aria-hidden="true"></span>
+            
+            <span class="hv-folder__front">
+                <span class="hv-folder__badge">Interativo</span>
+                <span class="hv-folder__title">Dashboard de Compras</span>
+                <span class="hv-folder__sub">Fornecedores, prazos e saving</span>
+                <span class="hv-folder__btn" aria-hidden="true">→</span>
+            </span>
+        </a>
+        
     </div>
 </section>
 
@@ -702,6 +714,8 @@
         var escuro = document.documentElement.classList.contains("theme-dark"), embed = a.getAttribute("data-embed"), nome = a.getAttribute("data-zoom-titulo");
         tit.textContent = nome;
         if (embed) {
+            /* dashboard em HTML do site (modelos/): abre no mesmo tema do site */
+            if (embed.indexOf("/modelos/") === 0) embed = new URL(embed + (escuro ? "" : "?tema=claro"), location.href).href;
             img.hidden = true; live.hidden = false; abrir.hidden = false; abrir.href = embed;
             ifr.title = "Dashboard interativo: " + nome; if (ifr.src !== embed) ifr.src = embed;
         } else {

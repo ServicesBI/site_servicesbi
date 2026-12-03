@@ -208,6 +208,9 @@ PASTAS_POWERBI = [
      "https://app.powerbi.com/view?r=eyJrIjoiYzE4NDU2Y2MtN2RlOS00MGQzLWEwODItNWI5Nzk0NzY2NDk2IiwidCI6ImQxZTQzMTViLTY1NTktNGQwOC1hNDRlLTI1MDgwYzMyYTA2ZiJ9"),
     ("Performance de vendas", "Vendedores e produtos", "Interativo", "img/home/portfolio/destaques/dashboard-compras.webp", None,
      "https://app.powerbi.com/view?r=eyJrIjoiZWNhYTBjNjctNGUzOS00ZDdjLTg2NWEtYzU5MmUxZTI0NDJmIiwidCI6ImQxZTQzMTViLTY1NTktNGQwOC1hNDRlLTI1MDgwYzMyYTA2ZiJ9"),
+    # Dashboards em HTML (gerados pelo Jarvis), servidos de modelos/dashboards/<área>/ (2º da mesma área em <área>/v2/)
+    ("Dashboard de Compras", "Fornecedores, prazos e saving", "Interativo", "img/powerbi/dashboards/compras.webp",
+     "img/powerbi/dashboards/compras-escuro.webp", "/modelos/dashboards/compras/"),
 ]
 
 
