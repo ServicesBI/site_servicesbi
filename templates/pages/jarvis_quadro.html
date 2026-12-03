@@ -11,6 +11,7 @@
     <link rel="icon" href="{% static 'img/brand/favicon.ico' %}" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/brand/favicon-32.png' %}">
     <link rel="apple-touch-icon" href="{% static 'img/brand/apple-touch-icon.png' %}">
+    <script src="{% static 'js/theme-init.js' %}"></script>
     <style>
         html, body { margin: 0; height: 100%; overflow: hidden; background: #07111F; }
         iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #07111F; }
@@ -28,6 +29,21 @@
                 if (e.data.jarvis === "login" && MODO === "online") location.replace("/login_jarvis/");
             });
             var quadro = document.getElementById("jarvis");
+            // Tema do site (theme-init.js já rodou): a tela de login do Jarvis abre no mesmo tema,
+            // e a troca feita lá volta para cá e vale para o resto do site.
+            var aplicarTema = function (tema) {
+                document.documentElement.classList.toggle("theme-dark", tema !== "light");
+                quadro.style.background = document.body.style.background = tema === "light" ? "#EFE6DE" : "#07111F";
+            };
+            var tema = document.documentElement.classList.contains("theme-dark") ? "dark" : "light";
+            aplicarTema(tema);
+            if (MODO === "login") quadro.src += (quadro.src.indexOf("?") < 0 ? "?" : "&") + "tema=" + tema;
+            addEventListener("message", function (e) {
+                if (e.origin !== JARVIS || !e.data || e.data.jarvis !== "tema") return;
+                if (e.data.valor !== "light" && e.data.valor !== "dark") return;
+                try { localStorage.setItem("servicesbi-theme", e.data.valor); } catch (erro) { /* sem storage */ }
+                aplicarTema(e.data.valor);
+            });
             quadro.addEventListener("load", function () { quadro.focus(); });
         })();
     </script>

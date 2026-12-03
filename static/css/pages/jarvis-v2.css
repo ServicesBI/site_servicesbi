@@ -6,28 +6,28 @@
    ========================================================= */
 
 .jv {
-    --jv-bg: #F3EFE7;
-    --jv-bg-soft: #EBE5D9;
+    --jv-bg: #EFE6DE;
+    --jv-bg-soft: #E9DDD2;
     --jv-surface: #FFFFFF;
-    --jv-surface-2: #F8F5EF;
-    --jv-border: #E1D9CB;
-    --jv-border-strong: #D2C8B6;
-    --jv-title: #17545E;
-    --jv-body: #2B2B2B;
-    --jv-muted: #6B6B6B;
-    --jv-accent: #A9561A;          /* texto/botão */
-    --jv-accent-fill: #E0812F;     /* preenchimentos */
-    --jv-btn-bg: #17545E;
+    --jv-surface-2: #FBF7F3;
+    --jv-border: #E4D6CA;
+    --jv-border-strong: #D6C4B5;
+    --jv-title: #1E2240;
+    --jv-body: #2B2F52;
+    --jv-muted: #6E6474;
+    --jv-accent: #9A5530;          /* texto/botão */
+    --jv-accent-fill: #B8693F;     /* preenchimentos */
+    --jv-btn-bg: #1E2240;
     --jv-btn-text: #FFFFFF;
-    --jv-ring: rgba(23, 84, 94, 0.35);
-    --jv-ring-soft: rgba(23, 84, 94, 0.16);
-    --jv-glow: rgba(224, 129, 47, 0.28);
-    --jv-core-bg: radial-gradient(circle, #1F5D68, #17545E);
-    --jv-core-text: #F3EFE7;
-    --jv-us-bg: rgba(224, 129, 47, 0.08);
+    --jv-ring: rgba(30, 34, 64, 0.35);
+    --jv-ring-soft: rgba(30, 34, 64, 0.16);
+    --jv-glow: rgba(184, 105, 63, 0.28);
+    --jv-core-bg: radial-gradient(circle, #2B2F52, #1E2240);
+    --jv-core-text: #EFE6DE;
+    --jv-us-bg: rgba(184, 105, 63, 0.08);
     --jv-ok-bg: rgba(46, 125, 79, 0.12);   --jv-ok: #2E7D4F;
     --jv-build-bg: rgba(183, 121, 31, 0.14); --jv-build: #8A5A12;
-    --jv-soon-bg: rgba(23, 84, 94, 0.10);  --jv-soon: #17545E;
+    --jv-soon-bg: rgba(30, 34, 64, 0.10);  --jv-soon: #1E2240;
     --jv-open-bg: rgba(107, 107, 107, 0.12); --jv-open: #555555;
     --jv-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
     --jv-pad: clamp(20px, 3vw, 58px);

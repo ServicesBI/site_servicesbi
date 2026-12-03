@@ -600,7 +600,7 @@
 /* ---------- Tema light: faixa de CTA em petróleo (Manual de Identidade) ---------- */
 html:not(.theme-dark) .v2-cta {
     background:
-        radial-gradient(40rem 20rem at 100% 0%, rgba(224, 129, 47, 0.28), transparent 70%),
+        radial-gradient(40rem 20rem at 100% 0%, rgba(184, 105, 63, 0.28), transparent 70%),
         var(--brand-petroleo);
 }
 

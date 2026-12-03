@@ -1,23 +1,23 @@
 :root {
     color-scheme: light;
 
-    /* ===== Paleta oficial ServicesBI — tema light (Manual de Identidade 2026) ===== */
-    --brand-laranja: #E0812F;      /* Laranja ServicesBI: marca, áreas grandes, barras de gráfico */
-    --brand-petroleo: #17545E;     /* Petróleo: títulos, cabeçalhos, faixas escuras */
-    --brand-bege: #F3EFE7;         /* Bege: fundo principal */
-    --brand-grafite: #2B2B2B;      /* Grafite: texto corrido */
+    /* ===== Paleta ServicesBI — tema light 2026-12 (a do dashboard: bege quente, marinho, cobre). Nomes antigos mantidos: "laranja" = cobre, "petroleo" = marinho. ===== */
+    --brand-laranja: #B8693F;      /* Laranja ServicesBI: marca, áreas grandes, barras de gráfico */
+    --brand-petroleo: #1E2240;     /* Petróleo: títulos, cabeçalhos, faixas escuras */
+    --brand-bege: #EFE6DE;         /* Bege: fundo principal */
+    --brand-grafite: #2B2F52;      /* Grafite: texto corrido */
     --brand-vermelho: #C2553D;     /* Vermelho: alertas e quedas */
 
     --color-bg: var(--brand-bege);
-    --color-bg-soft: #EBE5D9;
-    --color-surface: #F8F5EF;
+    --color-bg-soft: #E9DDD2;
+    --color-surface: #FBF7F3;
     --color-surface-strong: #FFFFFF;
     --color-text: var(--brand-petroleo);
     --color-text-body: var(--brand-grafite);
-    --color-text-muted: #6B6B6B;
-    --color-border: #E1D9CB;
-    --color-border-strong: #D2C8B6;
-    --color-accent: #A9561A;        /* laranja de texto/botão: contraste AA sobre bege e branco */
+    --color-text-muted: #6E6474;
+    --color-border: #E4D6CA;
+    --color-border-strong: #D6C4B5;
+    --color-accent: #9A5530;        /* laranja de texto/botão: contraste AA sobre bege e branco */
     --color-accent-bright: var(--brand-laranja);
     --color-on-accent: #FFFFFF;
     --color-button-bg: var(--color-accent);
@@ -80,6 +80,11 @@ body.theme-dark {
     color-scheme: dark;
 
     /* ===== Tema dark — mesma paleta do SIGE (ERP ServicesBI) ===== */
+    /* Cores da marca como eram antes da paleta clara de 2026-12: o escuro não muda. */
+    --brand-laranja: #E0812F;
+    --brand-petroleo: #17545E;
+    --brand-bege: #F3EFE7;
+    --brand-grafite: #2B2B2B;
     --brand-aco: #7FB8CF;           /* Azul-aço: botões, links, destaques, "BI" */
     --brand-aco-claro: #A3D0E0;     /* Aço claro: títulos de destaque */
     --brand-aco-profundo: #4A8BA8;  /* Aço profundo: preenchimentos, barras, números de passo */
