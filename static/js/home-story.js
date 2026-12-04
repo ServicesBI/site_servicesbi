@@ -10,7 +10,10 @@
     var STEPS = 4;
     var STORY_LEN = 2400;         // px de rolagem para percorrer as 4 etapas (~600 px por etapa)
     var STEP_HOLD = 650;          // ms mínimos em cada etapa: rolagem rápida avança uma etapa por vez
-    var AUTO_MS = 2300;           // tempo por etapa no modo automático
+    var AUTO_MS_PC = 2300;        // tempo por etapa no modo automático (tela larga sem modo fixo)
+    var AUTO_MS_CELULAR = 4300;   // no celular: +2 s em cada etapa, para dar tempo de ler
+    var celular = window.matchMedia("(max-width: 760px)");
+    function autoMs() { return celular.matches ? AUTO_MS_CELULAR : AUTO_MS_PC; }
     var tabs = Array.prototype.slice.call(story.querySelectorAll(".hv-story__tab"));
     var fills = tabs.map(function (t) { return t.querySelector(".hv-story__fill"); });
     var header = document.querySelector(".site-header") || document.querySelector("header");
@@ -168,11 +171,11 @@
             else if (i === n - 1) {
                 f.style.transition = "none"; f.style.width = "0%";
                 void f.offsetWidth;
-                f.style.transition = "width " + AUTO_MS + "ms linear";
+                f.style.transition = "width " + autoMs() + "ms linear";
                 f.style.width = "100%";
             } else { f.style.transition = "none"; f.style.width = "0%"; }
         });
-        if (n < STEPS) timer = setTimeout(function () { runAuto(n + 1); }, AUTO_MS);
+        if (n < STEPS) timer = setTimeout(function () { runAuto(n + 1); }, autoMs());
         else autoDone = true;
     }
     var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
