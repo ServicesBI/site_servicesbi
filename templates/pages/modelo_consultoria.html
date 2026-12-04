@@ -6,7 +6,7 @@
 {% block meta_description %}Consultoria financeira com Business Intelligence e ferramentas próprias: fluxo de caixa projetado, DRE gerencial, dashboards em Power BI e automação. Agende um diagnóstico gratuito.{% endblock %}
 
 {% block extra_head %}
-<link rel="stylesheet" href="{% static 'css/pages/home-v3.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages/home-v3.css' %}?v={{ STATIC_V }}">
 {% block schema %}<script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -522,7 +522,7 @@
 
 {% block extra_js %}
 {{ decisao|json_script:"hvDecisaoDados" }}
-<script src="{% static 'js/home-story.js' %}" defer></script>
+<script src="{% static 'js/home-story.js' %}?v={{ STATIC_V }}" defer></script>
 <script>
 /* Testando no computador (127.0.0.1 / localhost): os links da demo do SIGE vão para o SIGE local na porta 8001.
    No site publicado nada muda e continua indo para servicesbi.com.br/sige-demo/. */

@@ -36,15 +36,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-    <script src="{% static 'js/theme-init.js' %}"></script>
-    <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
-    <link rel="stylesheet" href="{% static 'css/base.css' %}">
-    <link rel="stylesheet" href="{% static 'css/layout.css' %}">
-    <link rel="stylesheet" href="{% static 'css/buttons.css' %}">
-    <link rel="stylesheet" href="{% static 'css/cards.css' %}">
-    <link rel="stylesheet" href="{% static 'css/header.css' %}">
-    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
-    <link rel="stylesheet" href="{% static 'css/v2.css' %}">
+    <script src="{% static 'js/theme-init.js' %}?v={{ STATIC_V }}"></script>
+    <link rel="stylesheet" href="{% static 'css/tokens.css' %}?v={{ STATIC_V }}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}?v={{ STATIC_V }}">
+    <link rel="stylesheet" href="{% static 'css/layout.css' %}?v={{ STATIC_V }}">
+    <link rel="stylesheet" href="{% static 'css/buttons.css' %}?v={{ STATIC_V }}">
+    <link rel="stylesheet" href="{% static 'css/cards.css' %}?v={{ STATIC_V }}">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}?v={{ STATIC_V }}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}?v={{ STATIC_V }}">
+    <link rel="stylesheet" href="{% static 'css/v2.css' %}?v={{ STATIC_V }}">
     {% block extra_head %}{% endblock %}
 </head>
 <body>
@@ -56,7 +56,7 @@
 
     {% include "includes/footer.html" %}
 
-    <script src="{% static 'js/theme.js' %}"></script>
+    <script src="{% static 'js/theme.js' %}?v={{ STATIC_V }}"></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

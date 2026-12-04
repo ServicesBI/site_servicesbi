@@ -22,7 +22,8 @@
 |---|---|
 | `static/img/brand/logo-servicesbi.png` | Símbolo original (azul e verde), fundo transparente (410×410 px) |
 | `static/img/brand/logo-servicesbi-claro.png` / `-claro-96.webp` | Versão do tema claro: disco petróleo com detalhes em laranja |
-| `static/img/brand/logo-servicesbi-escuro.png` / `-escuro-96.webp` | Versão do tema escuro: disco preto-violeta com detalhes em violeta (**ainda não atualizada para o azul-aço do dark atual — pendente**) |
+| `static/img/brand/logo-servicesbi-verde-96.webp` | **Logo do tema escuro (decisão do dono, 04/12/2026):** o símbolo original azul e verde, reduzido para 96 px |
+| `static/img/brand/logo-servicesbi-escuro.png` / `-escuro-96.webp` | Antiga versão escura em violeta. **Não usar** (o dono disse que está errada). |
 | `static/img/brand/favicon.ico` / `favicon-32.png` | Aba do navegador |
 | `static/img/brand/apple-touch-icon.png` | Atalho no iPhone (fundo escuro) |
 | `static/img/brand/icon-512.png` | Dados estruturados (Google), redes sociais |

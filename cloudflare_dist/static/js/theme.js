@@ -49,6 +49,29 @@
     document.addEventListener("DOMContentLoaded", function () {
         applyTheme(getStoredTheme() || darkTheme);
 
+        // Menu hambúrguer do celular: abre/fecha a lista; fecha ao escolher um link ou tocar fora.
+        const menuBtn = document.getElementById("siteMenuBtn");
+        const header = menuBtn && menuBtn.closest(".site-header");
+        if (menuBtn && header) {
+            const setMenu = function (open) {
+                header.classList.toggle("is-menu-open", open);
+                menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+                menuBtn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+            };
+            menuBtn.addEventListener("click", function () {
+                setMenu(!header.classList.contains("is-menu-open"));
+            });
+            header.querySelectorAll(".site-nav a").forEach(function (link) {
+                link.addEventListener("click", function () { setMenu(false); });
+            });
+            document.addEventListener("click", function (event) {
+                if (!header.contains(event.target)) setMenu(false);
+            });
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") setMenu(false);
+            });
+        }
+
         const button = document.getElementById("themeToggle");
 
         updateButton(button);

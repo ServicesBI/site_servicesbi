@@ -29,17 +29,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-    <script src="/static/js/theme-init.js"></script>
-    <link rel="stylesheet" href="/static/css/tokens.css">
-    <link rel="stylesheet" href="/static/css/base.css">
-    <link rel="stylesheet" href="/static/css/layout.css">
-    <link rel="stylesheet" href="/static/css/buttons.css">
-    <link rel="stylesheet" href="/static/css/cards.css">
-    <link rel="stylesheet" href="/static/css/header.css">
-    <link rel="stylesheet" href="/static/css/footer.css">
-    <link rel="stylesheet" href="/static/css/v2.css">
+    <script src="/static/js/theme-init.js?v=0a8dcee756"></script>
+    <link rel="stylesheet" href="/static/css/tokens.css?v=0a8dcee756">
+    <link rel="stylesheet" href="/static/css/base.css?v=0a8dcee756">
+    <link rel="stylesheet" href="/static/css/layout.css?v=0a8dcee756">
+    <link rel="stylesheet" href="/static/css/buttons.css?v=0a8dcee756">
+    <link rel="stylesheet" href="/static/css/cards.css?v=0a8dcee756">
+    <link rel="stylesheet" href="/static/css/header.css?v=0a8dcee756">
+    <link rel="stylesheet" href="/static/css/footer.css?v=0a8dcee756">
+    <link rel="stylesheet" href="/static/css/v2.css?v=0a8dcee756">
     
-<link rel="stylesheet" href="/static/css/pages/home-v3.css">
+<link rel="stylesheet" href="/static/css/pages/home-v3.css?v=0a8dcee756">
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -68,13 +68,13 @@
     <header class="site-header">
     <div class="site-header__inner">
         <a class="site-logo" href="/" aria-label="ServicesBI — página inicial">
-            <img class="site-logo__mark site-logo__mark--claro" src="/static/img/brand/logo-servicesbi-claro-96.webp" alt="" width="44" height="44"><img class="site-logo__mark site-logo__mark--escuro" src="/static/img/brand/logo-servicesbi-escuro-96.webp" alt="" width="44" height="44">
+            <img class="site-logo__mark site-logo__mark--claro" src="/static/img/brand/logo-servicesbi-claro-96.webp" alt="" width="44" height="44"><img class="site-logo__mark site-logo__mark--escuro" src="/static/img/brand/logo-servicesbi-verde-96.webp" alt="" width="44" height="44">
 
             <span class="site-logo__text">Services<span>BI</span></span>
         </a>
 
         
-        <nav class="site-nav" aria-label="Menu principal">
+        <nav class="site-nav" id="siteNav" aria-label="Menu principal">
             
 
 <a class="is-active" href="/" aria-current="page">Consultoria Financeira</a>
@@ -97,6 +97,8 @@
     ☀ / ☾
 </button>
 
+            
+            <button class="site-menu-btn" id="siteMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
         </div>
         
     </div>
@@ -850,7 +852,7 @@
     <footer class="v2-footer v2-footer--simples">
     <div class="v2-container">
         <div class="v2-footer__brand">
-            <a class="site-logo" href="/" aria-label="ServicesBI — página inicial"><img class="site-logo__mark site-logo__mark--claro" src="/static/img/brand/logo-servicesbi-claro-96.webp" alt="" width="44" height="44"><img class="site-logo__mark site-logo__mark--escuro" src="/static/img/brand/logo-servicesbi-escuro-96.webp" alt="" width="44" height="44">
+            <a class="site-logo" href="/" aria-label="ServicesBI — página inicial"><img class="site-logo__mark site-logo__mark--claro" src="/static/img/brand/logo-servicesbi-claro-96.webp" alt="" width="44" height="44"><img class="site-logo__mark site-logo__mark--escuro" src="/static/img/brand/logo-servicesbi-verde-96.webp" alt="" width="44" height="44">
 <span class="site-logo__text">Services<span>BI</span></span></a>
             <p>Consultoria financeira com inteligência de dados e ferramentas próprias.</p>
         </div>
@@ -879,10 +881,10 @@
 </footer>
 
 
-    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/theme.js?v=0a8dcee756"></script>
     
 <script id="hvDecisaoDados" type="application/json">{"semanas": [182, 196, 171, 188, 160, 138, 92, 121, 149, 174, 201, 226], "minimo": 110, "escala": 240, "opcoes": [{"id": "estoque", "efeito": {"6": 35, "7": 35}, "custo": 0}, {"id": "fornecedor", "efeito": {"7": 25, "8": 25}, "custo": 0}, {"id": "recebiveis", "efeito": {"5": 40, "6": 40, "7": 40, "8": 40, "9": 20, "10": -1.2, "11": -1.2, "12": -1.2}, "custo": 1.2}]}</script>
-<script src="/static/js/home-story.js" defer></script>
+<script src="/static/js/home-story.js?v=0a8dcee756" defer></script>
 <script>
 /* Testando no computador (127.0.0.1 / localhost): os links da demo do SIGE vão para o SIGE local na porta 8001.
    No site publicado nada muda e continua indo para servicesbi.com.br/sige-demo/. */

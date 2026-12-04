@@ -10,11 +10,11 @@
 
 {% block extra_head %}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Rajdhani:wght@600;700&display=swap">
-<link rel="stylesheet" href="{% static 'css/pages/jarvis-v2.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages/jarvis-v2.css' %}?v={{ STATIC_V }}">
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/jarvis-reator.js' %}" defer></script>
+<script src="{% static 'js/jarvis-reator.js' %}?v={{ STATIC_V }}" defer></script>
 {% endblock %}
 
 {% block content %}

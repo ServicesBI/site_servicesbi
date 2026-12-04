@@ -565,35 +565,67 @@
     }
 }
 
-/* ---------- Header no celular: logo + tema na 1ª linha, menu rolável na 2ª ---------- */
+/* ---------- Header no celular: logo + WhatsApp + tema + hambúrguer; o menu abre embaixo, em lista ---------- */
+.site-menu-btn {
+    display: none;
+}
+
 @media (max-width: 760px) {
     .site-header .site-header__tools {
         grid-row: 1;
         grid-column: 2;
     }
 
-    .site-header .site-nav {
-        grid-row: 2;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        width: 100%;
-        padding-bottom: var(--space-1);
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
+    .site-header .site-menu-btn {
+        display: inline-grid;
+        place-content: center;
+        gap: 4px;
+        width: 36px;
+        height: 32px;
+        padding: 0;
+        opacity: 1;
     }
 
-    .site-header .site-nav::-webkit-scrollbar {
+    .site-menu-btn span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transition: transform 180ms ease, opacity 180ms ease;
+    }
+
+    .site-header.is-menu-open .site-menu-btn span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .site-header.is-menu-open .site-menu-btn span:nth-child(2) { opacity: 0; }
+    .site-header.is-menu-open .site-menu-btn span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    .site-header .site-nav {
         display: none;
+        grid-row: 2;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        width: 100%;
+        max-height: calc(100dvh - 80px);
+        overflow-y: auto;
+        padding-bottom: var(--space-2);
+    }
+
+    .site-header.is-menu-open .site-nav {
+        display: flex;
     }
 
     .site-header .site-nav a {
-        flex: 0 0 auto;
-        white-space: nowrap;
+        padding: var(--space-3) var(--space-1);
+        border-bottom: 1px solid var(--color-border);
+        font-size: 1rem;
     }
 
     .site-header .site-nav__cta {
-        order: -1;
-        min-height: 34px;
+        justify-content: center;
+        min-height: 44px;
+        margin-top: var(--space-3);
+        border-bottom: 0 !important;
     }
 }
 
