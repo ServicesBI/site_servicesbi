@@ -83,6 +83,7 @@ html.theme-dark .hv-hero {
 }
 .hv-hero__lead { margin: 24px 0 0; max-width: 520px; font-size: 18px; }
 .hv-hero__actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 36px; }
+.hv-hero__actions:empty { display: none; }
 /* Cards com imagem (adaptado do "Article Card" do 21st.dev) */
 .hv-hero__trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 44px 0 0; padding: 0; list-style: none; }
 .hv-acard {

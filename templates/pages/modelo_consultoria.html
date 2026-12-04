@@ -43,10 +43,8 @@
             <p class="hv-label hv-hero__eyebrow">{% block hero_eyebrow %}— Consultoria financeira · Dados · Automação{% endblock hero_eyebrow %}</p>
             <h1 id="hero-title">{% block hero_titulo %}<span>Sua empresa fatura.</span> <span>Falta enxergar <em>o lucro.</em></span>{% endblock hero_titulo %}</h1>
             <p class="hv-hero__lead">{% block hero_lead %}Consultoria financeira com Business Intelligence e ferramentas próprias: caixa projetado, DRE gerencial e rotinas que deixam de depender de planilhas soltas.{% endblock hero_lead %}</p>
-            <div class="hv-hero__actions">
-                <a class="hv-btn hv-btn--primary" href="{{ WA_DIAGNOSTICO }}" target="_blank" rel="noopener noreferrer">Agendar diagnóstico gratuito →</a>
-                {% block hero_cta2 %}{% endblock hero_cta2 %}
-            </div>
+            {# Botão secundário opcional do hero (ex.: "Ver nossos dashboards ↓"). Sem ele, a caixa fica vazia e some (CSS :empty). #}
+            <div class="hv-hero__actions">{% block hero_cta2 %}{% endblock hero_cta2 %}</div>
             <ul class="hv-hero__trust" aria-label="Diferenciais">
                 {% for c in hero_cards %}
                 <li>
