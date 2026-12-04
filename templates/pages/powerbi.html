@@ -175,6 +175,8 @@
         if (embed) {
             /* dashboard em HTML do site (modelos/): abre no mesmo tema do site */
             if (embed.indexOf("/modelos/") === 0) embed = new URL(embed + (escuro ? "" : "?tema=claro"), location.href).href;
+            /* celular: na janela o dashboard fica pequeno demais; abre direto em tela cheia (voltar retorna à coleção) */
+            if (embed.indexOf("/modelos/") > -1 && window.innerWidth < 700) { location.href = embed; return; }
             img.hidden = true; live.hidden = false; abrir.hidden = false; abrir.href = embed;
             live.classList.toggle("is-html", embed.indexOf("/modelos/") > -1);
             ifr.title = "Dashboard interativo: " + nome; if (ifr.src !== embed) ifr.src = embed;

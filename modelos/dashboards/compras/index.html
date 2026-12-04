@@ -7,7 +7,7 @@
 <!-- Dashboard gerado pelo Jarvis no padrão visual ServicesBI: o mesmo do modelo aprovado (Modelo-Dashboard/index.html).
      Serve a qualquer planilha: a IA escolhe medida, data, dimensões e prazo; o código calcula todos os números.
      Os dados vão embutidos no arquivo; os gráficos usam ECharts via CDN, como o modelo aprovado. -->
-<script>document.documentElement.dataset.tema = new URLSearchParams(location.search).get("tema") === "claro" ? "claro" : "escuro";</script>
+<script>(function () { var t = new URLSearchParams(location.search).get("tema"); if (!t) { var m = document.cookie.match(/(?:^|;\s*)servicesbi_tema=(light|dark)/); t = m && m[1] === "light" ? "claro" : "escuro"; } document.documentElement.dataset.tema = t === "claro" ? "claro" : "escuro"; })();</script>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
 <style>
   :root {

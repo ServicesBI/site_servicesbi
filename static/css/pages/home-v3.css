@@ -442,10 +442,18 @@ html.theme-dark .hv-dec__ico { color: #0A1217; }
 .hv-dec__cta span { transition: transform 0.3s; }
 .hv-dec__cta:hover span { transform: translateX(4px); }
 
+/* Texto de instrução: «passe o mouse» no PC, «toque» em tela de toque (celular e tablet) */
+.so-toque { display: none; }
+@media (hover: none) {
+    .so-mouse { display: none; }
+    .so-toque { display: inline; }
+}
+
 @media (max-width: 760px) {
     .hv-story { max-width: none; }
     .hv-story__docs { --k: 0.62; }
-    .hv-story__tab { font-size: 10px; letter-spacing: 0.6px; }
+    /* área de toque de ~40px de altura (antes 23px), sem mudar a largura das 4 abas */
+    .hv-story__tab { min-height: 40px; padding: 14px 0 12px; font-size: 10.5px; letter-spacing: 0.4px; opacity: 0.7; }
     .hv-dec__legend { display: none; }
     .hv-story .hv-dre { height: 680px; }
     .hv-story__foldertabs { padding-left: 0; gap: 3px; }

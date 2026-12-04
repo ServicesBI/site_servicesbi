@@ -41,7 +41,7 @@
             addEventListener("message", function (e) {
                 if (e.origin !== JARVIS || !e.data || e.data.jarvis !== "tema") return;
                 if (e.data.valor !== "light" && e.data.valor !== "dark") return;
-                try { localStorage.setItem("servicesbi-theme", e.data.valor); } catch (erro) { /* sem storage */ }
+                if (window.ServicesBITema) window.ServicesBITema.gravar(e.data.valor);
                 aplicarTema(e.data.valor);
             });
             quadro.addEventListener("load", function () { quadro.focus(); });

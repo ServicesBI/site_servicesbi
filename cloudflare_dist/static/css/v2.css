@@ -576,6 +576,10 @@
         grid-column: 2;
     }
 
+    .site-header .theme-toggle {
+        min-width: 36px;
+    }
+
     .site-header .site-menu-btn {
         display: inline-grid;
         place-content: center;

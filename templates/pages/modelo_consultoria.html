@@ -241,7 +241,7 @@
             <p class="hv-label hv-entrega__eyebrow">{% block entrega_eyebrow %}— Serviços{% endblock entrega_eyebrow %}</p>
             <h2 class="hv-entrega__title" id="entrega-title">{% block entrega_titulo %}O que a ServicesBI <em>entrega.</em>{% endblock entrega_titulo %}</h2>
         </div>
-        <p class="hv-entrega__lead">{% block entrega_lead %}Do diagnóstico financeiro ao sistema rodando: escolha por onde começar. Passe o mouse numa pasta para abrir.{% endblock entrega_lead %}</p>
+        <p class="hv-entrega__lead">{% block entrega_lead %}Do diagnóstico financeiro ao sistema rodando: escolha por onde começar. <span class="so-mouse">Passe o mouse numa pasta para abrir.</span><span class="so-toque">Toque numa pasta para abrir.</span>{% endblock entrega_lead %}</p>
     </div>
     <div class="hv-entrega__grid">
         {% for p in marquee_pastas %}

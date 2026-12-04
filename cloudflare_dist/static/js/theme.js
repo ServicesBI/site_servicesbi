@@ -12,7 +12,11 @@
         }
     }
 
+    // A escolha fica no cookie compartilhado com o SIGE e o Jarvis (ver theme-init.js).
     function getStoredTheme() {
+        if (window.ServicesBITema) {
+            return window.ServicesBITema.ler();
+        }
         try {
             return localStorage.getItem(storageKey);
         } catch (error) {
@@ -21,6 +25,10 @@
     }
 
     function setStoredTheme(theme) {
+        if (window.ServicesBITema) {
+            window.ServicesBITema.gravar(theme);
+            return;
+        }
         try {
             localStorage.setItem(storageKey, theme);
         } catch (error) {
@@ -75,6 +83,12 @@
         const button = document.getElementById("themeToggle");
 
         updateButton(button);
+
+        // Outra aba (ou o SIGE) trocou o tema: atualiza o ícone do botão.
+        document.addEventListener("servicesbi:tema", function () {
+            applyTheme(isDarkTheme() ? darkTheme : "light");
+            updateButton(button);
+        });
 
         if (!button) {
             return;
