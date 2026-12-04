@@ -22,6 +22,7 @@ PAGES = [
     ("/excel/", "excel/index.html"),
     ("/curriculo/", "curriculo/index.html"),
     ("/contato/", "contato/index.html"),
+    ("/404/", "404.html"),  # página "não encontrada" (Nginx: error_page 404 /404.html)
     ("/robots.txt", "robots.txt"),
     ("/sitemap.xml", "sitemap.xml"),
 ]

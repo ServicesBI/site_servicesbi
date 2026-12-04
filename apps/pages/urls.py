@@ -22,6 +22,7 @@ urlpatterns = [
     path("excel/", views.excel_page, name="excel"),
     path("curriculo/", views.curriculo_page, name="curriculo"),
     path("contato/", views.contato_page, name="contato"),
+    path("404/", views.nao_encontrada_page, name="nao_encontrada"),
     path("robots.txt", views.robots_txt, name="robots"),
     path("sitemap.xml", views.sitemap_xml, name="sitemap"),
     # Central de comando: só funciona no PC (runserver local). Ver apps/pages/central.py

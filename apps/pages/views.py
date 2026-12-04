@@ -510,6 +510,11 @@ def contato_page(request):
     return render(request, "pages/contato.html", _contexto_modelo())
 
 
+def nao_encontrada_page(request):
+    # Página 404: exportada como cloudflare_dist/404.html e mostrada pelo Nginx para endereços que não existem.
+    return render(request, "pages/nao_encontrada.html")
+
+
 def consultoria_page(request):
     # A consultoria financeira é a própria home: o endereço antigo mostra a mesma página
     # (com canonical apontando para "/" para não duplicar no Google).
