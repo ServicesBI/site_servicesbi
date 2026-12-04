@@ -1,6 +1,13 @@
 {% extends "pages/modelo_consultoria.html" %}
 {# Home = Consultoria Financeira. Todo o conteúdo vem do modelo. #}
 
+{# Celular: "Sua empresa fatura." / "Falta enxergar o lucro." uma frase por linha (CSS em home-v3.css) #}
+{% block hero_h1_classe %}hv-hero__h1--2linhas{% endblock hero_h1_classe %}
+{# Celular: os 3 cards do hero (Diagnóstico inicial, Análise de dados, Automações) somem; no computador continuam #}
+{% block hero_trust_classe %}hv-hero__trust--so-pc{% endblock hero_trust_classe %}
+{# Frase do hero: no computador, a original; no celular, a curta (até 3 linhas) #}
+{% block hero_lead %}<span class="hv-so-pc">Consultoria financeira com Business Intelligence e ferramentas próprias: caixa projetado, DRE gerencial e rotinas que deixam de depender de planilhas soltas.</span><span class="hv-so-celular">Caixa projetado, DRE gerencial e rotinas automáticas para decidir com números, não no achismo.</span>{% endblock hero_lead %}
+
 {# Seções removidas da Consultoria Financeira (continuam no modelo para as outras páginas) #}
 {% block secao_cases %}{% endblock secao_cases %}
 {% block secao_como_trabalhamos %}{% endblock secao_como_trabalhamos %}

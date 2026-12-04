@@ -453,6 +453,9 @@ html.theme-dark .hv-dec__ico { color: #0A1217; }
 @media (max-width: 760px) {
     .hv-story { max-width: none; }
     .hv-story__docs { --k: 0.62; }
+    /* Etapa "Dados" no celular: os arquivos sobem para perto do texto (antes ficavam no meio do quadro, ~230px abaixo).
+       O centro do grupo fica a 165px do topo; com --k 0.62 o primeiro arquivo começa ~10px abaixo do topo do quadro. */
+    .hv-story__doc { top: 165px; }
     /* área de toque de ~40px de altura (antes 23px), sem mudar a largura das 4 abas */
     .hv-story__tab { min-height: 40px; padding: 14px 0 12px; font-size: 10.5px; letter-spacing: 0.4px; opacity: 0.7; }
     .hv-dec__legend { display: none; }
@@ -580,11 +583,24 @@ html.theme-dark .hv-cta { background: radial-gradient(40rem 20rem at 100% 0%, rg
 .hv-btn--band:hover { color: var(--h-band-text); }
 
 /* ---------- Responsivo ---------- */
+/* Texto que muda entre computador e celular (mesmo corte de 760px do resto) */
+.hv-so-celular { display: none; }
+@media (max-width: 760px) {
+    .hv-so-pc { display: none; }
+    .hv-so-celular { display: inline; }
+}
 @media (max-width: 760px) {
     .hv-wrap { padding-inline: 20px; }
     .hv-section { padding-block: 72px; }
     .hv-hero__grid { padding-block: 56px 48px; gap: 40px; }
     .hv-hero h1 { letter-spacing: -1.2px; }
+    /* Home no celular: uma frase por linha. A letra acompanha a largura da tela:
+       (largura - 40px de margens) / 10,9 = largura de "Falta enxergar o lucro." em "em".
+       ~25px em 320px, ~31px em 375px, ~34px em 414px; máximo 40px. */
+    .hv-hero h1.hv-hero__h1--2linhas { font-size: clamp(22px, calc((100vw - 40px) / 10.9), 40px); }
+    .hv-hero h1.hv-hero__h1--2linhas > span { white-space: nowrap; }
+    /* Home no celular: sem os 3 cards do hero (os destinos já estão no menu e nas pastas logo abaixo) */
+    .hv-hero__trust.hv-hero__trust--so-pc { display: none; }
     .hv-tool { border-right: 0; border-bottom: 1px solid var(--h-band-border); }
     .hv-tool:last-child { border-bottom: 0; }
     .hv-lead { padding: 28px 22px; }
