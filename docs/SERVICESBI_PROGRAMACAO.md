@@ -62,7 +62,7 @@ site_servicesbi/
 │   ├── js/                    # theme-init.js, theme.js, contato.js, home-*.js
 │   └── img/                   # brand/ (logos e favicons), home/, powerbi/, sobre/ ... (WebP)
 ├── cloudflare_dist/           # SAÍDA do export (o que vai para o ar) — não editar à mão
-├── scripts/publicar_site.ps1  # rotina de publicação
+├── scripts/publicar_online.ps1 # rotina de publicação (botão Subir site e PUBLICAR_SITE.cmd)
 ├── docs/                      # documentação (este arquivo, identidade visual, publicação)
 └── Claude outputs/            # arquivos gerados pelo Claude (prévias, backups, planos) — não vai para o site
 ```
@@ -131,11 +131,11 @@ Cada página define os blocos `title`, `meta_description` e `og_title`. O `base.
 Resumo (detalhes em `docs/PUBLICAR_SITE.md`):
 
 ```powershell
-# no terminal do VS Code, em D:\python\site_servicesbi, com o runserver parado
-.\scripts\publicar_site.ps1 -Mensagem "O que mudou nesta atualização"
+# no terminal, em D:\python\site_servicesbi (o runserver pode ficar ligado)
+powershell -ExecutionPolicy Bypass -File .\scripts\publicar_online.ps1
 ```
 
-O jeito principal agora é o botão **Subir site** da Central de comando (seção 13). Pelo terminal continua valendo o script antigo. O script: exporta (`python manage.py export_static_site` → `cloudflare_dist/`) → commit e push do `servicesbi-2.0` → pergunta "Publicar agora? (s/n)" → junta na `main` e envia → entra no servidor por SSH e faz `git pull` → confere o site no ar. Opções: `-SemExportar`, `-Sim`, `-Branch`.
+Script único: `scripts/publicar_online.ps1`, o mesmo do botão **Subir site** da Central de comando (seção 13) e do `scripts/PUBLICAR_SITE.cmd`. Ele exporta (`python manage.py export_static_site` → `cloudflare_dist/`) → commit no `servicesbi-2.0` (mensagem opcional em `scripts/logs/mensagem_commit.txt`) → envia o branch e a `main` ao GitHub → entra no servidor por SSH e faz `git pull` → testa o site no ar. O antigo `publicar_site.ps1` foi apagado em 04/12/2026.
 
 **Servidor:** Oracle Cloud (OCI), Ubuntu, `servicesbi-vm`. Nginx serve `/` e `/static/` direto de `/home/ubuntu/site_servicesbi/cloudflare_dist` (não precisa reiniciar). `/sige/` e `/sige-demo/` vão para o Django do SIGE (outro projeto, `/home/ubuntu/SIGE_ServicesBI`). `/admin/` vai para o gunicorn do site. DNS na Cloudflare, sem proxy. **O GitHub não publica sozinho**: o site só muda quando o servidor faz `git pull`.
 

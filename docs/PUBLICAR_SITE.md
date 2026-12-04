@@ -1,19 +1,22 @@
 # Como publicar o site ServicesBI
 
-## Jeito rápido (script)
+## Jeito rápido (script único: `scripts/publicar_online.ps1`)
 
-No terminal do VS Code, na pasta `D:\python\site_servicesbi`, com o `runserver` **parado** (Ctrl+C):
+É o mesmo script do botão **Subir site** da Central de comando. Pode rodar com o `runserver` **ligado** (ele não troca de branch). Três jeitos de chamar:
+
+- botão **Subir site** na Central (clique no logo com o site rodando no PC);
+- duplo clique em `scripts\PUBLICAR_SITE.cmd`;
+- no terminal, na pasta `D:\python\site_servicesbi`:
 
 ```powershell
-.\scripts\publicar_site.ps1 -Mensagem "O que mudou nesta atualização"
+powershell -ExecutionPolicy Bypass -File .\scripts\publicar_online.ps1
 ```
 
-O script exporta o site, faz commit e push do `servicesbi-2.0`, pede confirmação, atualiza a `main`, entra no servidor, faz `git pull` e confere se o site no ar mudou. Se algo der errado, ele para e diz onde parou.
+Mensagem do commit (opcional): escreva o texto em `scripts\logs\mensagem_commit.txt` antes de rodar. Sem ela, o commit sai como "Publicacao dd/mm/aaaa hh:mm".
 
-Opções:
-- `-SemExportar`: pula o export, se você já exportou.
-- `-Sim`: não pede confirmação.
-- `-Branch outro`: usa outro branch de trabalho.
+O script confere os pré-requisitos, exporta o site (`cloudflare_dist`), faz commit no `servicesbi-2.0`, envia o branch e a `main` ao GitHub, faz `git pull` no servidor e testa o site no ar. Se algo der errado, ele para e diz onde parou. O andamento fica em `scripts\logs\` (`status.json` e `publicar_*.log`).
+
+O antigo `publicar_site.ps1` foi apagado em 04/12/2026: havia dois scripts fazendo a mesma coisa.
 
 Se o PowerShell bloquear o script ("execução de scripts desabilitada"), rode uma vez:
 ```powershell
