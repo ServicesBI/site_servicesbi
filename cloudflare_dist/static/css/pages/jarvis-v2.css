@@ -39,28 +39,28 @@
 
 html.theme-dark .jv,
 body.theme-dark .jv {
-    --jv-bg: #0A1217;
-    --jv-bg-soft: #0D171D;
-    --jv-surface: #13222D;
-    --jv-surface-2: #0D171D;
-    --jv-border: rgba(127, 184, 207, 0.14);
-    --jv-border-strong: #274151;
-    --jv-title: #E3EEF3;
-    --jv-body: #9FB9C6;
+    --jv-bg: #061426;
+    --jv-bg-soft: #0B1C33;
+    --jv-surface: #0E2440;
+    --jv-surface-2: #0B1C33;
+    --jv-border: rgba(56, 200, 240, 0.14);
+    --jv-border-strong: #17406A;
+    --jv-title: #E6F4FF;
+    --jv-body: #9BB8D3;
     --jv-muted: #86A3B1;
-    --jv-accent: #7FB8CF;
-    --jv-accent-fill: #4A8BA8;
-    --jv-btn-bg: #7FB8CF;
-    --jv-btn-text: #0A1217;
-    --jv-ring: rgba(127, 184, 207, 0.45);
-    --jv-ring-soft: rgba(127, 184, 207, 0.16);
+    --jv-accent: #38C8F0;
+    --jv-accent-fill: #1FA6D1;
+    --jv-btn-bg: #38C8F0;
+    --jv-btn-text: #061426;
+    --jv-ring: rgba(56, 200, 240, 0.45);
+    --jv-ring-soft: rgba(56, 200, 240, 0.16);
     --jv-glow: rgba(74, 139, 168, 0.35);
-    --jv-core-bg: radial-gradient(circle, #1F3340, #0D171D);
-    --jv-core-text: #E3EEF3;
+    --jv-core-bg: radial-gradient(circle, #10294A, #0B1C33);
+    --jv-core-text: #E6F4FF;
     --jv-us-bg: rgba(74, 139, 168, 0.08);
     --jv-ok-bg: rgba(48, 208, 141, 0.12);  --jv-ok: #5FE0A8;
     --jv-build-bg: rgba(229, 181, 103, 0.12); --jv-build: #E5B567;
-    --jv-soon-bg: rgba(127, 184, 207, 0.10); --jv-soon: #A3D0E0;
+    --jv-soon-bg: rgba(56, 200, 240, 0.10); --jv-soon: #7DDCF7;
     --jv-open-bg: rgba(159, 185, 198, 0.10); --jv-open: #B4C9D3;
 }
 
@@ -156,7 +156,7 @@ html.theme-dark .jv-core, body.theme-dark .jv-core { display: none; }
 .jv-chat { flex: 1 1 520px; min-width: 0; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
 .jv-chat__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 1.2px; }
 .jv-chat__user { align-self: flex-end; max-width: 86%; padding: 12px 16px; border-radius: 14px 14px 4px 14px; background: var(--jv-title); color: var(--jv-bg); font-size: 15px; line-height: 1.5; }
-html.theme-dark .jv-chat__user, body.theme-dark .jv-chat__user { background: #1F3340; color: #E3EEF3; }
+html.theme-dark .jv-chat__user, body.theme-dark .jv-chat__user { background: #10294A; color: #E6F4FF; }
 .jv-chat__who { font-size: 12px; color: var(--jv-accent); }
 .jv-chat__bot { max-width: 92%; padding: 14px 16px; border-radius: 14px 14px 14px 4px; background: var(--jv-surface-2); border: 1px solid var(--jv-border-strong); color: var(--jv-title); font-size: 15px; line-height: 1.55; }
 .jv-chat__kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }

@@ -79,36 +79,55 @@ html.theme-dark,
 body.theme-dark {
     color-scheme: dark;
 
-    /* ===== Tema dark — mesma paleta do SIGE (ERP ServicesBI) ===== */
-    /* Cores da marca como eram antes da paleta clara de 2026-12: o escuro não muda. */
+    /* ===== Tema dark — paleta JARVIS (05/12/2026), a mesma do SIGE e do Jarvis ===== */
+    /* Fundo azul-marinho profundo, destaque ciano. Nomes antigos mantidos ("aco" = ciano). */
     --brand-laranja: #E0812F;
     --brand-petroleo: #17545E;
     --brand-bege: #F3EFE7;
     --brand-grafite: #2B2B2B;
-    --brand-aco: #7FB8CF;           /* Azul-aço: botões, links, destaques, "BI" */
-    --brand-aco-claro: #A3D0E0;     /* Aço claro: títulos de destaque */
-    --brand-aco-profundo: #4A8BA8;  /* Aço profundo: preenchimentos, barras, números de passo */
-    --brand-grafite-azul: #0A1217;  /* Grafite-azulado: fundo */
+    --brand-aco: #38C8F0;           /* Ciano: botões, links, item ativo, foco, linhas de gráfico */
+    --brand-aco-claro: #7DDCF7;     /* Ciano claro: títulos de destaque */
+    --brand-aco-profundo: #1FA6D1;  /* Ciano profundo: hover de botão, barras, números de passo */
+    --brand-grafite-azul: #061426;  /* Azul-marinho profundo: fundo */
 
     --color-bg: var(--brand-grafite-azul);
-    --color-bg-soft: #0D171D;
-    --color-surface: #13222D;
-    --color-surface-strong: #1F3340;
-    --color-text: #E3EEF3;
-    --color-text-body: #9FB9C6;
-    --color-text-muted: #6E8C9B;
-    --color-border: rgba(127, 184, 207, 0.12);
-    --color-border-strong: #274151;
+    --color-bg-soft: #0B1C33;
+    --color-surface: #0E2440;
+    --color-surface-strong: #10294A;
+    --color-text: #E6F4FF;
+    --color-text-body: #9BB8D3;
+    --color-text-muted: #6A88A6;
+    --color-border: #17406A;
+    --color-border-strong: #1F5583;
     --color-accent: var(--brand-aco);
     --color-accent-bright: var(--brand-aco-claro);
-    --color-on-accent: #0A1217;
+    --color-on-accent: #061426;
     --color-button-bg: var(--brand-aco);
-    --color-button-text: #0A1217;
+    --color-button-text: #061426;
     --color-success: #30D08D;
     --color-warning: #E5B567;
     --color-danger: #FF6B7A;
-    --color-info: #7FB8CF;
+    --color-info: #38C8F0;
 
     --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.45);
     --shadow-card: 0 18px 48px rgba(0, 0, 0, 0.55);
+
+    /* Fundo com leve brilho azul no topo (aplicado no body) */
+    --color-bg-deep: #030B16;
+    --app-gradient: radial-gradient(ellipse 120% 80% at 50% 0%, #0E2A4C 0%, #081A31 45%, #061426 70%, #030B16 100%);
+
+    /* Cartões e painéis: borda ciano com brilho e tirinha ciano no topo (classe .cartao-jarvis e cartões do site) */
+    --kpi-bg: linear-gradient(180deg, #0F1F35 0%, #0A1628 100%);
+    --kpi-borda: rgba(56, 189, 248, 0.38);
+    --kpi-sombra: 0 0 0 1px rgba(56, 189, 248, 0.06), 0 0 18px rgba(14, 165, 233, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    --kpi-sombra-hover: 0 0 0 1px rgba(56, 189, 248, 0.14), 0 0 26px rgba(14, 165, 233, 0.28);
+    --kpi-filete: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.9), transparent);
+    --kpi-spark: #29B6E0;
+    --focus-ring: rgba(56, 200, 240, 0.18);
+}
+
+html.theme-dark body {
+    background-color: var(--color-bg);
+    background-image: var(--app-gradient);
+    background-attachment: fixed;
 }

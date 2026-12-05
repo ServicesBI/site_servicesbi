@@ -8,8 +8,9 @@
     if (!hero || !story) return;
 
     var STEPS = 4;
-    var STORY_LEN = 2400;         // px de rolagem para percorrer as 4 etapas (~600 px por etapa)
-    var STEP_HOLD = 650;          // ms mínimos em cada etapa: rolagem rápida avança uma etapa por vez
+    var STORY_LEN = 3000;         // px de rolagem para percorrer as 4 etapas (~750 px por etapa; antes 600)
+    var STORY_TAIL = 500;         // px a mais com "Decisão" parada na tela antes de a seção sair
+    var STEP_HOLD = 1000;         // ms mínimos em cada etapa (antes 650): rolagem rápida avança uma etapa por vez
     var AUTO_MS_PC = 2300;        // tempo por etapa no modo automático (tela larga sem modo fixo)
     var AUTO_MS_CELULAR = 4300;   // no celular: +2 s em cada etapa, para dar tempo de ler
     var celular = window.matchMedia("(max-width: 760px)");
@@ -197,7 +198,7 @@
         hero.classList.add("is-pinned");                 // mede já com o padding reduzido
         hero.style.setProperty("--hdr", h + "px");
         hero.style.setProperty("--pin-h", pinH + "px");
-        hero.style.setProperty("--story-len", STORY_LEN + "px");
+        hero.style.setProperty("--story-len", (STORY_LEN + STORY_TAIL) + "px");
         var fits = wide && grid.offsetHeight <= pinH;
         if (fits) {
             mode = "pin";
