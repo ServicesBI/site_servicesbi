@@ -29,17 +29,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-    <script src="/static/js/theme-init.js?v=6b3d2c7a4f"></script>
-    <link rel="stylesheet" href="/static/css/tokens.css?v=6b3d2c7a4f">
-    <link rel="stylesheet" href="/static/css/base.css?v=6b3d2c7a4f">
-    <link rel="stylesheet" href="/static/css/layout.css?v=6b3d2c7a4f">
-    <link rel="stylesheet" href="/static/css/buttons.css?v=6b3d2c7a4f">
-    <link rel="stylesheet" href="/static/css/cards.css?v=6b3d2c7a4f">
-    <link rel="stylesheet" href="/static/css/header.css?v=6b3d2c7a4f">
-    <link rel="stylesheet" href="/static/css/footer.css?v=6b3d2c7a4f">
-    <link rel="stylesheet" href="/static/css/v2.css?v=6b3d2c7a4f">
+    <script src="/static/js/theme-init.js?v=e942f0dac6"></script>
+    <link rel="stylesheet" href="/static/css/tokens.css?v=e942f0dac6">
+    <link rel="stylesheet" href="/static/css/base.css?v=e942f0dac6">
+    <link rel="stylesheet" href="/static/css/layout.css?v=e942f0dac6">
+    <link rel="stylesheet" href="/static/css/buttons.css?v=e942f0dac6">
+    <link rel="stylesheet" href="/static/css/cards.css?v=e942f0dac6">
+    <link rel="stylesheet" href="/static/css/header.css?v=e942f0dac6">
+    <link rel="stylesheet" href="/static/css/footer.css?v=e942f0dac6">
+    <link rel="stylesheet" href="/static/css/v2.css?v=e942f0dac6">
     
-<link rel="stylesheet" href="/static/css/pages/home-v3.css?v=6b3d2c7a4f">
+<link rel="stylesheet" href="/static/css/pages/home-v3.css?v=e942f0dac6">
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -457,21 +457,24 @@
 
 
 
-<!-- ===== VITRINE: vídeo "Tudo sai de um só lugar" (no lugar da faixa de pastas) ===== -->
-<section class="hv-showcase" aria-labelledby="showcase-title">
+<section class="hv-showcase hv-showcase--sige" aria-labelledby="showcase-title">
     <div class="hv-showcase__grid">
         <div class="hv-showcase__copy">
-            <p class="hv-label hv-showcase__eyebrow">— Produtos e ferramentas</p>
-            <h2 class="hv-showcase__title" id="showcase-title">Ainda não tem sistema? <em>Comece pelo SIGE.</em></h2>
-            <p class="hv-showcase__lead">Vendas, compras, estoque e financeiro em um lugar só, já com painéis prontos. Já usa outro ERP? A gente conecta ao que você tem.</p>
+            <p class="hv-label hv-showcase__eyebrow">— SIGE ServicesBI · Sistema de gestão</p>
+            <h2 class="hv-showcase__title" id="showcase-title">Ainda controla tudo em planilhas? <em>Comece pelo SIGE.</em></h2>
+            <p class="hv-showcase__lead">Cadastros, compras, vendas, estoque e financeiro no mesmo sistema. O que você lança num lugar aparece nos outros, sem redigitar em outra planilha. Já usa outro ERP? A gente conecta os dados dele aos seus painéis.</p>
             <div class="hv-showcase__actions">
                 <a class="hv-btn hv-btn--primary" href="/produtos/sige/">Conhecer o SIGE →</a>
             </div>
         </div>
         <div class="hv-showcase__media">
-            <video class="hv-showcase__video" id="hvShowcaseVideo" muted loop playsinline preload="none" poster="/static/video/home/sige-loop-poster.jpg" width="1280" height="738" aria-label="Celular com o login do SIGE e pastas com dashboards girando em volta">
-                <source data-src="/static/video/home/sige-loop.mp4" type="video/mp4">
+            <video class="hv-showcase__video hv-showcase__video--vertical" id="hvShowcaseVideo" muted loop playsinline preload="none" poster="/static/video/home/sige-painel-poster.jpg" width="720" height="900" aria-label="Demonstração do SIGE com dados fictícios: painel executivo, metas de vendedores, DRE e caixa, e o menu de módulos">
+                <source data-src="/static/video/home/sige-painel.mp4" type="video/mp4">
             </video>
+            <button type="button" class="hv-som" id="hvSom" aria-pressed="false" aria-label="Ativar o som do vídeo" hidden>
+                <svg class="hv-som__off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+                <svg class="hv-som__on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+            </button>
         </div>
     </div>
 </section>
@@ -878,10 +881,10 @@
 </footer>
 
 
-    <script src="/static/js/theme.js?v=6b3d2c7a4f"></script>
+    <script src="/static/js/theme.js?v=e942f0dac6"></script>
     
 <script id="hvDecisaoDados" type="application/json">{"semanas": [182, 196, 171, 188, 160, 138, 92, 121, 149, 174, 201, 226], "minimo": 110, "escala": 240, "opcoes": [{"id": "estoque", "efeito": {"6": 35, "7": 35}, "custo": 0}, {"id": "fornecedor", "efeito": {"7": 25, "8": 25}, "custo": 0}, {"id": "recebiveis", "efeito": {"5": 40, "6": 40, "7": 40, "8": 40, "9": 20, "10": -1.2, "11": -1.2, "12": -1.2}, "custo": 1.2}]}</script>
-<script src="/static/js/home-story.js?v=6b3d2c7a4f" defer></script>
+<script src="/static/js/home-story.js?v=e942f0dac6" defer></script>
 <script>
 /* Testando no computador (127.0.0.1 / localhost): os links da demo do SIGE vão para o SIGE local na porta 8001.
    No site publicado nada muda e continua indo para servicesbi.com.br/sige-demo/. */
@@ -1004,6 +1007,21 @@
         if (swap) { panel.classList.remove("is-swap"); void panel.offsetWidth; panel.classList.add("is-swap"); }
     }
     render(false);
+})();
+</script>
+
+<script>
+(function () {
+    var v = document.getElementById("hvShowcaseVideo"), b = document.getElementById("hvSom");
+    if (!v || !b) return;
+    b.hidden = false;
+    b.addEventListener("click", function () {
+        var ligar = v.muted;
+        v.muted = !ligar;
+        if (ligar) { v.volume = 1; v.play().catch(function () {}); }
+        b.setAttribute("aria-pressed", ligar);
+        b.setAttribute("aria-label", ligar ? "Desativar o som do vídeo" : "Ativar o som do vídeo");
+    });
 })();
 </script>
 
