@@ -163,22 +163,41 @@ html.theme-dark .hv-showcase { background: radial-gradient(50rem 30rem at 75% 50
     mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 86%, transparent 100%);
     mask-composite: intersect; }
 html.theme-dark .hv-showcase__video { border-radius: 20px; -webkit-mask-image: none; mask-image: none; box-shadow: 0 30px 80px rgba(56, 200, 240, 0.15), 0 0 0 1px rgba(56, 200, 240, 0.22); }
-/* Home: vídeo do SIGE em 4:5 no lugar do vídeo largo, com botão de som */
-@media (min-width: 901px) { .hv-showcase--sige .hv-showcase__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+/* Home: vídeo do SIGE sem quadro, com botão de som */
+/* vídeo 3:2 (largo): a coluna do vídeo fica maior que a do texto */
+@media (min-width: 901px) { .hv-showcase--sige .hv-showcase__grid { grid-template-columns: minmax(320px, 0.75fr) 1.25fr; } }
 .hv-showcase--sige .hv-showcase__media { position: relative; display: flex; justify-content: center; }
 /* Botão de som: só o ícone, pequeno, no canto inferior direito do vídeo */
-.hv-som { position: absolute; bottom: 12px; right: max(12px, calc(50% - 250px + 12px)); display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
+.hv-som { position: absolute; right: 6%; bottom: 9%; display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
     color: rgba(255, 255, 255, 0.75); background: rgba(5, 13, 28, 0.55); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 50%; cursor: pointer;
     transition: color 0.2s, background 0.2s, border-color 0.2s; }
 .hv-som:hover { color: #FFFFFF; background: rgba(5, 13, 28, 0.8); border-color: rgba(255, 255, 255, 0.35); }
 .hv-som[hidden] { display: none; }
+html:not(.theme-dark) .hv-som { color: rgba(30, 34, 64, 0.7); background: rgba(255, 255, 255, 0.6); border-color: rgba(30, 34, 64, 0.15); }
+html:not(.theme-dark) .hv-som:hover { color: var(--color-text); background: rgba(255, 255, 255, 0.9); }
 .hv-som:focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 3px; }
 .hv-som svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .hv-som__on, .hv-som[aria-pressed="true"] .hv-som__off { display: none; }
 .hv-som[aria-pressed="true"] .hv-som__on { display: block; }
-.hv-showcase__video--vertical { width: min(100%, 500px); aspect-ratio: 4 / 5; border-radius: 28px; background: #050d1c;
-    -webkit-mask-image: none; mask-image: none; box-shadow: 0 30px 70px rgba(30, 34, 64, 0.28), 0 0 0 1px var(--color-border-strong); }
-html.theme-dark .hv-showcase__video--vertical { box-shadow: 0 30px 80px rgba(56, 200, 240, 0.15), 0 0 0 1px rgba(56, 200, 240, 0.22); }
+/* Sem quadro: o fundo do vídeo é o mesmo da seção e as bordas se esfumam na página */
+.hv-showcase--sige, html.theme-dark .hv-showcase--sige { background: var(--hv-sige-fundo); }
+.hv-showcase--sige { --hv-sige-fundo: #F1EAE0; } /* tema claro: o bege que já era da seção */
+html.theme-dark .hv-showcase--sige { --hv-sige-fundo: var(--color-bg-soft); }
+.hv-sige-video { display: block; width: 100%; max-width: 900px; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--hv-sige-fundo);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 6%, #000 92%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 6%, #000 92%, transparent 100%);
+    mask-composite: intersect; }
+/* Tema claro: por enquanto o vídeo é o escuro, então vira um cartão arredondado (a versão clara virá com outra gravação) */
+html:not(.theme-dark) .hv-sige-video { border-radius: 24px; -webkit-mask-image: none; mask-image: none; box-shadow: 0 30px 70px rgba(30, 34, 64, 0.28); }
+/* Play para assistir de novo: aparece quando o vídeo termina, no centro */
+.hv-play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; display: grid; place-items: center; padding: 0;
+    color: #FFFFFF; background: rgba(5, 13, 28, 0.6); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 50%; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+.hv-play:hover { background: rgba(5, 13, 28, 0.85); transform: scale(1.06); }
+.hv-play[hidden] { display: none; }
+.hv-play:focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 3px; }
+.hv-play svg { width: 24px; height: 24px; margin-left: 3px; fill: currentColor; }
+@media (prefers-reduced-motion: reduce) { .hv-play { transition: none; } .hv-play:hover { transform: none; } }
 @media (max-width: 900px) {
     .hv-showcase__grid { grid-template-columns: 1fr; }
     .hv-showcase__actions .hv-btn--primary { width: 100%; justify-content: center; }

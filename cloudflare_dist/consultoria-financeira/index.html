@@ -29,17 +29,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-    <script src="/static/js/theme-init.js?v=e942f0dac6"></script>
-    <link rel="stylesheet" href="/static/css/tokens.css?v=e942f0dac6">
-    <link rel="stylesheet" href="/static/css/base.css?v=e942f0dac6">
-    <link rel="stylesheet" href="/static/css/layout.css?v=e942f0dac6">
-    <link rel="stylesheet" href="/static/css/buttons.css?v=e942f0dac6">
-    <link rel="stylesheet" href="/static/css/cards.css?v=e942f0dac6">
-    <link rel="stylesheet" href="/static/css/header.css?v=e942f0dac6">
-    <link rel="stylesheet" href="/static/css/footer.css?v=e942f0dac6">
-    <link rel="stylesheet" href="/static/css/v2.css?v=e942f0dac6">
+    <script src="/static/js/theme-init.js?v=bcaab5d278"></script>
+    <link rel="stylesheet" href="/static/css/tokens.css?v=bcaab5d278">
+    <link rel="stylesheet" href="/static/css/base.css?v=bcaab5d278">
+    <link rel="stylesheet" href="/static/css/layout.css?v=bcaab5d278">
+    <link rel="stylesheet" href="/static/css/buttons.css?v=bcaab5d278">
+    <link rel="stylesheet" href="/static/css/cards.css?v=bcaab5d278">
+    <link rel="stylesheet" href="/static/css/header.css?v=bcaab5d278">
+    <link rel="stylesheet" href="/static/css/footer.css?v=bcaab5d278">
+    <link rel="stylesheet" href="/static/css/v2.css?v=bcaab5d278">
     
-<link rel="stylesheet" href="/static/css/pages/home-v3.css?v=e942f0dac6">
+<link rel="stylesheet" href="/static/css/pages/home-v3.css?v=bcaab5d278">
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -468,9 +468,13 @@
             </div>
         </div>
         <div class="hv-showcase__media">
-            <video class="hv-showcase__video hv-showcase__video--vertical" id="hvShowcaseVideo" muted loop playsinline preload="none" poster="/static/video/home/sige-painel-poster.jpg" width="720" height="900" aria-label="Demonstração do SIGE com dados fictícios: painel executivo, metas de vendedores, DRE e caixa, e o menu de módulos">
-                <source data-src="/static/video/home/sige-painel.mp4" type="video/mp4">
+            
+            <video class="hv-sige-video" id="hvSigeVideo" muted playsinline preload="none" poster="/static/video/home/sige-painel-escuro-poster.jpg" width="1080" height="720" aria-label="Demonstração do SIGE com dados fictícios: painel executivo, metas de vendedores, DRE e caixa, e o menu de módulos">
+                <source data-src="/static/video/home/sige-painel-escuro.mp4" type="video/mp4">
             </video>
+            <button type="button" class="hv-play" id="hvPlay" aria-label="Assistir o vídeo de novo" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+            </button>
             <button type="button" class="hv-som" id="hvSom" aria-pressed="false" aria-label="Ativar o som do vídeo" hidden>
                 <svg class="hv-som__off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
                 <svg class="hv-som__on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
@@ -881,10 +885,10 @@
 </footer>
 
 
-    <script src="/static/js/theme.js?v=e942f0dac6"></script>
+    <script src="/static/js/theme.js?v=bcaab5d278"></script>
     
 <script id="hvDecisaoDados" type="application/json">{"semanas": [182, 196, 171, 188, 160, 138, 92, 121, 149, 174, 201, 226], "minimo": 110, "escala": 240, "opcoes": [{"id": "estoque", "efeito": {"6": 35, "7": 35}, "custo": 0}, {"id": "fornecedor", "efeito": {"7": 25, "8": 25}, "custo": 0}, {"id": "recebiveis", "efeito": {"5": 40, "6": 40, "7": 40, "8": 40, "9": 20, "10": -1.2, "11": -1.2, "12": -1.2}, "custo": 1.2}]}</script>
-<script src="/static/js/home-story.js?v=e942f0dac6" defer></script>
+<script src="/static/js/home-story.js?v=bcaab5d278" defer></script>
 <script>
 /* Testando no computador (127.0.0.1 / localhost): os links da demo do SIGE vão para o SIGE local na porta 8001.
    No site publicado nada muda e continua indo para servicesbi.com.br/sige-demo/. */
@@ -1012,15 +1016,33 @@
 
 <script>
 (function () {
-    var v = document.getElementById("hvShowcaseVideo"), b = document.getElementById("hvSom");
-    if (!v || !b) return;
-    b.hidden = false;
-    b.addEventListener("click", function () {
+    var v = document.getElementById("hvSigeVideo"), som = document.getElementById("hvSom"), play = document.getElementById("hvPlay");
+    if (!v) return;
+    var reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var terminou = false;
+    function carregar() {
+        var src = v.querySelector("source[data-src]");
+        if (src) { src.src = src.getAttribute("data-src"); src.removeAttribute("data-src"); v.load(); }
+    }
+    function tocar() { carregar(); v.play().catch(function () {}); }
+    // toca sozinho uma vez quando a seção aparece; pausa se sair da tela e continua ao voltar
+    if ("IntersectionObserver" in window && !reduzir) {
+        new IntersectionObserver(function (es) {
+            if (es[0].isIntersecting) { if (!terminou) tocar(); } else { v.pause(); }
+        }, { threshold: 0.35 }).observe(v);
+    }
+    if (reduzir && play) play.hidden = false;
+    v.addEventListener("ended", function () { terminou = true; if (play) play.hidden = false; });
+    if (play) play.addEventListener("click", function () {
+        play.hidden = true; terminou = false; v.currentTime = 0; tocar();
+    });
+    if (!som) return;
+    som.hidden = false;
+    som.addEventListener("click", function () {
         var ligar = v.muted;
         v.muted = !ligar;
-        if (ligar) { v.volume = 1; v.play().catch(function () {}); }
-        b.setAttribute("aria-pressed", ligar);
-        b.setAttribute("aria-label", ligar ? "Desativar o som do vídeo" : "Ativar o som do vídeo");
+        som.setAttribute("aria-pressed", ligar);
+        som.setAttribute("aria-label", ligar ? "Desativar o som do vídeo" : "Ativar o som do vídeo");
     });
 })();
 </script>

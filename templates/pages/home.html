@@ -9,7 +9,7 @@
 {# Frase do hero: no computador, a original; no celular, a curta (até 3 linhas) #}
 {% block hero_lead %}<span class="hv-so-pc">Consultoria financeira com Business Intelligence e ferramentas próprias: caixa projetado, DRE gerencial e rotinas que deixam de depender de planilhas soltas.</span><span class="hv-so-celular">Caixa projetado, DRE gerencial e rotinas automáticas para decidir com números, não no achismo.</span>{% endblock hero_lead %}
 
-{# Seção 2 (SIGE): texto da opção B à esquerda e vídeo 4:5 do painel deitado à direita. Só na home; as outras páginas seguem com a vitrine do modelo. #}
+{# Seção 2 (SIGE): texto da opção B à esquerda e vídeo do painel deitado à direita, sem quadro. Só na home; as outras páginas seguem com a vitrine do modelo. #}
 {% block secao_vitrine %}
 <section class="hv-showcase hv-showcase--sige" aria-labelledby="showcase-title">
     <div class="hv-showcase__grid">
@@ -22,9 +22,13 @@
             </div>
         </div>
         <div class="hv-showcase__media">
-            <video class="hv-showcase__video hv-showcase__video--vertical" id="hvShowcaseVideo" muted loop playsinline preload="none" poster="{% static 'video/home/sige-painel-poster.jpg' %}" width="720" height="900" aria-label="Demonstração do SIGE com dados fictícios: painel executivo, metas de vendedores, DRE e caixa, e o menu de módulos">
-                <source data-src="{% static 'video/home/sige-painel.mp4' %}" type="video/mp4">
+            {# Vídeo com fundo igual ao da seção (tema escuro): o painel parece sair da própria página. Toca uma vez; o play repete. A versão clara virá com uma gravação do SIGE claro. #}
+            <video class="hv-sige-video" id="hvSigeVideo" muted playsinline preload="none" poster="{% static 'video/home/sige-painel-escuro-poster.jpg' %}" width="1080" height="720" aria-label="Demonstração do SIGE com dados fictícios: painel executivo, metas de vendedores, DRE e caixa, e o menu de módulos">
+                <source data-src="{% static 'video/home/sige-painel-escuro.mp4' %}" type="video/mp4">
             </video>
+            <button type="button" class="hv-play" id="hvPlay" aria-label="Assistir o vídeo de novo" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+            </button>
             <button type="button" class="hv-som" id="hvSom" aria-pressed="false" aria-label="Ativar o som do vídeo" hidden>
                 <svg class="hv-som__off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
                 <svg class="hv-som__on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
@@ -40,19 +44,37 @@
 {% block secao_material %}{% endblock secao_material %}
 {% block secao_cta %}{% endblock secao_cta %}
 
-{# Botão de som do vídeo do SIGE: o vídeo começa mudo (regra dos navegadores) e o visitante liga a música se quiser. #}
+{# Vídeo do SIGE: carrega e toca uma vez quando a seção aparece, começa mudo (regra dos navegadores); o botão liga a música e o play repete. #}
 {% block extra_js_pagina %}
 <script>
 (function () {
-    var v = document.getElementById("hvShowcaseVideo"), b = document.getElementById("hvSom");
-    if (!v || !b) return;
-    b.hidden = false;
-    b.addEventListener("click", function () {
+    var v = document.getElementById("hvSigeVideo"), som = document.getElementById("hvSom"), play = document.getElementById("hvPlay");
+    if (!v) return;
+    var reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var terminou = false;
+    function carregar() {
+        var src = v.querySelector("source[data-src]");
+        if (src) { src.src = src.getAttribute("data-src"); src.removeAttribute("data-src"); v.load(); }
+    }
+    function tocar() { carregar(); v.play().catch(function () {}); }
+    // toca sozinho uma vez quando a seção aparece; pausa se sair da tela e continua ao voltar
+    if ("IntersectionObserver" in window && !reduzir) {
+        new IntersectionObserver(function (es) {
+            if (es[0].isIntersecting) { if (!terminou) tocar(); } else { v.pause(); }
+        }, { threshold: 0.35 }).observe(v);
+    }
+    if (reduzir && play) play.hidden = false;
+    v.addEventListener("ended", function () { terminou = true; if (play) play.hidden = false; });
+    if (play) play.addEventListener("click", function () {
+        play.hidden = true; terminou = false; v.currentTime = 0; tocar();
+    });
+    if (!som) return;
+    som.hidden = false;
+    som.addEventListener("click", function () {
         var ligar = v.muted;
         v.muted = !ligar;
-        if (ligar) { v.volume = 1; v.play().catch(function () {}); }
-        b.setAttribute("aria-pressed", ligar);
-        b.setAttribute("aria-label", ligar ? "Desativar o som do vídeo" : "Ativar o som do vídeo");
+        som.setAttribute("aria-pressed", ligar);
+        som.setAttribute("aria-label", ligar ? "Desativar o som do vídeo" : "Ativar o som do vídeo");
     });
 })();
 </script>
