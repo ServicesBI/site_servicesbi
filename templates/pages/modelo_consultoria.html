@@ -16,7 +16,7 @@
     "url": "{{ SITE_URL }}/",
     "image": "{{ SITE_URL }}/static/img/brand/og-servicesbi.png",
     "logo": "{{ SITE_URL }}/static/img/brand/icon-512.png",
-    "telephone": "+55-61-99302-9988",
+    "telephone": "+55-61-99680-2850",
     "email": "{{ EMAIL_CONTATO }}",
     "areaServed": "BR",
     "founder": {
@@ -61,7 +61,7 @@
             </ul>
         </div>
 
-        <div class="hv-story" id="hvStory" data-step="4" role="figure" aria-label="Exemplo com dados fictícios: dados soltos viram DRE gerencial, indicadores e alerta de caixa">
+        <div class="hv-story{% block story_classe %}{% endblock story_classe %}" id="hvStory" data-step="4" role="figure" aria-label="Exemplo com dados fictícios: dados soltos viram DRE gerencial, indicadores e alerta de caixa">
             <div class="hv-story__nav" role="group" aria-label="Etapas">
                 <button type="button" class="hv-story__tab" data-go="1">{% block story_passo_1 %}Dados{% endblock story_passo_1 %}<span class="hv-story__fill"></span></button>
                 <button type="button" class="hv-story__tab" data-go="2">{% block story_passo_2 %}Organização{% endblock story_passo_2 %}<span class="hv-story__fill"></span></button>
@@ -94,7 +94,7 @@
                         <button type="button" class="hv-story__foldertab hv-story__foldertab--dec" data-go="4"><span class="hv-story__dot" aria-hidden="true"></span>Decisão</button>
                     </div>
                     <div class="hv-dre">
-                        <div class="hv-story__pane hv-story__pane--dre">
+                        <div class="hv-story__pane hv-story__pane--dre">{% block story_dre %}
                             <dl class="hv-dre__rows">
                                 {% for linha in dre %}
                                 <div class="hv-dre__row{% if linha.total %} is-total{% endif %}" style="--i: {{ forloop.counter0 }};">
@@ -103,9 +103,9 @@
                                 </div>
                                 {% endfor %}
                             </dl>
-                        </div>
+                        {% endblock story_dre %}</div>
 
-                        <div class="hv-story__pane hv-story__pane--ind">
+                        <div class="hv-story__pane hv-story__pane--ind{% block ind_classe %}{% endblock ind_classe %}">
                             <div class="hv-kpis">
                                 <div class="hv-kpi">
                                     <span class="hv-kpi__l">Margem contrib.</span>
@@ -113,17 +113,19 @@
                                         <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><circle class="hv-kpi__track" cx="18" cy="18" r="15"/><circle class="hv-kpi__arc" cx="18" cy="18" r="15" style="--dash: {{ indicadores.mc_dash }};" transform="rotate(-90 18 18)"/></svg>
                                         <span class="hv-kpi__v" data-n="{{ indicadores.mc_raw }}" data-suf="%">{{ indicadores.mc_pct }}</span>
                                     </span>
-                                    <span class="hv-kpi__s">da rec. líquida</span>
+                                    <span class="hv-kpi__s">{% block ind_rl %}da rec. líquida{% endblock ind_rl %}</span>
                                 </div>
                                 <div class="hv-kpi">
                                     <span class="hv-kpi__l">Resultado</span>
                                     <span class="hv-kpi__v" data-n="{{ indicadores.res_raw }}" data-suf="%">{{ indicadores.res_pct }}</span>
                                     <span class="hv-kpi__s">R$ {{ indicadores.res_mil }} mil/mês</span>
+                                    <span class="hv-ind__med is-res" aria-hidden="true"><i style="width: {{ indicadores.res_raw }}%;"></i></span>
                                 </div>
                                 <div class="hv-kpi">
                                     <span class="hv-kpi__l">Equilíbrio</span>
                                     <span class="hv-kpi__v">R$ {{ indicadores.pe_mil }} mil</span>
                                     <span class="hv-kpi__s"><b>{{ indicadores.folga }}% de folga</b></span>
+                                    <span class="hv-ind__med is-pe" aria-hidden="true"><i style="width: {{ indicadores.pe_raw }}%;"></i></span>
                                 </div>
                             </div>
 
@@ -131,7 +133,7 @@
                                 <div class="hv-wf__head"><span>Receita → resultado · R$ mil</span><b>sobra R$ {{ indicadores.sobra }} a cada R$ 100</b></div>
                                 <div class="hv-wf__chart" aria-hidden="true">
                                     {% for passo in cascata %}
-                                    <div class="hv-wf__col">
+                                    <div class="hv-wf__col is-{{ passo.tipo }}" style="--nivel: {% if passo.tipo == 'neg' %}{{ passo.base }}{% else %}{{ passo.topo }}{% endif %}%; --i: {{ passo.i }};">
                                         <i class="hv-wf__bar is-{{ passo.tipo }}" style="bottom: {{ passo.base }}%; height: {{ passo.altura }}%; --i: {{ passo.i }};"></i>
                                         <em class="hv-wf__val" style="bottom: calc({{ passo.topo }}% + 4px); --i: {{ passo.i }};">{{ passo.texto }}</em>
                                     </div>
@@ -167,7 +169,7 @@
                             </div>
 
                             <div class="hv-dec__chart">
-                                <div class="hv-dec__head"><span>Caixa projetado · R$ mil</span><span class="hv-dec__legend"><span><i class="is-ghost"></i>sem ação</span><span><i class="is-ok"></i>com a decisão</span></span></div>
+                                <div class="hv-dec__head"><span>Caixa projetado · R$ mil</span><span class="hv-dec__legend"><span><i class="is-ghost"></i>sem ação</span><span><i class="is-ok"></i>com a decisão</span><span class="hv-dec__minleg"><i></i>mínimo R$ {{ caixa_minimo }} mil</span></span></div>
                                 <div class="hv-dec__bars" aria-hidden="true">
                                     <div class="hv-dec__min" style="bottom: {{ linha_minimo }}%;"><span>mínimo {{ caixa_minimo }}</span></div>
                                     {% for barra in barras %}
@@ -233,7 +235,7 @@
 
 {% block secao_entrega %}
 <!-- ===== O QUE A SERVICESBI ENTREGA: pastas com os produtos e serviços ===== -->
-<section class="hv-entrega" aria-labelledby="entrega-title">
+<section class="hv-entrega{% block entrega_classe %}{% endblock entrega_classe %}" aria-labelledby="entrega-title">
     <div class="hv-entrega__head">
         <div>
             <p class="hv-label hv-entrega__eyebrow">{% block entrega_eyebrow %}— Serviços{% endblock entrega_eyebrow %}</p>
@@ -323,9 +325,9 @@
     <div class="hv-metas__inner">
         <div class="hv-metas__head">
             <div>
-                <p class="hv-label hv-metas__eyebrow">— Gestão comercial</p>
+                <p class="hv-label hv-metas__eyebrow">— {% block metas_etiqueta %}Gestão comercial{% endblock metas_etiqueta %}</p>
                 <h2 class="hv-metas__title" id="metas-title">Quem bateu a meta? <em>Você vê na hora.</em></h2>
-                <p class="hv-metas__lead">Ranking de vendas por colaborador, com faturamento, meta e atingimento. Marque um vendedor para abrir o painel dele.</p>
+                <p class="hv-metas__lead">{% block metas_lead %}Ranking de vendas por colaborador, com faturamento, meta e atingimento.{% endblock metas_lead %}{% block metas_dica %} Marque um vendedor para abrir o painel dele.{% endblock metas_dica %}</p>
             </div>
             <div class="hv-metas__tabs" role="group" aria-label="Mês" data-metas-tabs></div>
         </div>
@@ -335,6 +337,7 @@
                 <span class="hv-metas__k hv-top5__sub" data-metas-sub>Ranking por atingimento</span>
                 <div class="hv-top5__list" data-metas-list></div>
             </div>
+            {% block metas_painel %}
             <div class="hv-metas__right">
                 <article class="hv-vpanel" data-metas-panel aria-live="polite">
                     <div class="hv-vpanel__who">
@@ -362,6 +365,7 @@
                     </div>
                 </article>
             </div>
+            {% endblock metas_painel %}
         </div>
     </div>
 </section>
@@ -589,6 +593,7 @@
 })();
 </script>
 {{ metas|json_script:"hvMetasDados" }}
+{% block metas_script %}
 <script>
 /* Painel de metas: Top 5 vendedores + painel do vendedor marcado */
 (function () {
@@ -645,5 +650,6 @@
     render(false);
 })();
 </script>
+{% endblock metas_script %}
 {% block extra_js_pagina %}{% endblock extra_js_pagina %}
 {% endblock %}

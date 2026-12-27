@@ -1,0 +1,95 @@
+/* Visual do site: fundo em degradê com feixes de luz + vidro + chave de tema em pontinhos. Carregado por templates/base.html, depois do CSS de cada página */
+@property --an { syntax: "<angle>"; inherits: true; initial-value: 225deg; }
+@property --ne { syntax: "<color>"; inherits: true; initial-value: #7f8cff; }
+:root {
+    --vd-bg: linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,250,245,.46) 40%, rgba(255,250,245,.56));
+    --vd-dentro: rgba(255,255,255,.5);
+    --vd-borda: rgba(255,255,255,.85); --vd-topo: #fff;
+    --vd-sombra: 0 24px 60px rgba(90,60,40,.16), inset 0 1px 0 rgba(255,255,255,.9);
+    --vd-barra: rgba(247,240,233,.62); --vd-cheio: rgba(247,240,233,.97);
+}
+html.theme-dark {
+    --vd-bg: linear-gradient(135deg, rgba(120,200,255,.17), rgba(6,26,54,.6) 34%, rgba(6,26,54,.54));
+    --vd-dentro: rgba(130,205,255,.08);
+    --vd-borda: rgba(160,225,255,.26); --vd-topo: rgba(220,246,255,.58);
+    --vd-sombra: 0 30px 70px rgba(0,4,16,.45), inset 0 0 50px rgba(120,215,255,.06);
+    --vd-barra: rgba(5,20,42,.5); --vd-cheio: rgba(6,20,38,.97);
+}
+/* Textos secundários um pouco mais claros (escuro) e destaque um pouco mais fechado (claro), para ler bem sobre o degradê */
+html.theme-dark, body.theme-dark { --color-text-body: #BDD5EA; --color-text-muted: #A6C0D9; --h-band-body: #BDD5EA; --h-band-muted: #B0C9E0; --color-accent: #6FD9F7; --h-band-link: #8FE3FA; }
+html:not(.theme-dark) { --color-accent: #7E401C; --color-text-muted: #554C5C; }
+/* Pastas no mesmo vidro */
+html.theme-dark body main .hv-folder--grid.hv-folder--grid :is(.hv-folder__back, .hv-folder__tab) { background: linear-gradient(180deg, rgba(70,140,200,.42), rgba(16,52,96,.6)); }
+html.theme-dark body main .hv-folder--grid.hv-folder--grid { --glass: rgba(8,30,60,.84); }
+/* Fundo: imagem pronta, fixa, sem filtro ao vivo */
+body::before { content: ""; position: fixed; inset: 0 0 -80px; z-index: -1; pointer-events: none; background: url('../img/fundo/vidro-claro-pc.webp') center / cover; }
+html.theme-dark body::before { background-image: url('../img/fundo/vidro-escuro-pc.webp'); }
+html { background: #EFE6DE !important; }
+html.theme-dark { background: #030B16 !important; }
+html body, html.theme-dark body { background: none !important; }
+/* As seções deixam o fundo passar */
+html body main, html.theme-dark body main, html body main > section, html.theme-dark body main > section { background: none !important; border-color: transparent !important; }
+html body .hv-showcase--sige { --hv-sige-fundo: transparent; }
+/* Tema claro: estas faixas eram escuras, então o texto acompanha o fundo novo */
+html:not(.theme-dark) body :is(.hv-band, .hv-cta) { --h-band-text: var(--color-text); --h-band-body: var(--color-text-body); --h-band-muted: var(--color-text-body); --h-band-link: var(--color-accent); --h-band-border: rgba(30,34,64,.16); }
+/* Placas de vidro */
+html body :is(.hv-dor, .hv-diag__panel, .hv-top5, .hv-vpanel, .hv-tcard, .hv-quem__pill, .hv-metas__tabs, .hv-dre, .hv-ccard, .hv-lead, .hv-pwin, .hv-prod__media, .jv-card, .contato-form, .contato-estado) {
+    background: var(--vd-bg) !important; border: 1px solid var(--vd-borda) !important; border-top-color: var(--vd-topo) !important;
+    box-shadow: var(--vd-sombra) !important; -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
+html body .hv-dor.is-on { border-color: var(--d-on-b) !important; }
+/* Peças dentro da placa: só transparência, sem outro desfoque */
+html body :is(.hv-vpanel__box, .hv-sol__item, .hv-cash, .hv-dec__res, .hv-quem__bio li, .hv-quem__pic) { background: var(--vd-dentro) !important; border-color: var(--vd-borda) !important; }
+html body :is(.hv-diag__tab, .hv-story__foldertab) { background: var(--vd-dentro) !important; border-color: var(--vd-borda) !important; }
+html body :is(.hv-diag__tab.is-on) { background: var(--vd-bg) !important; }
+html body :is(.hv-bid__track, .hv-bid__foot, .hv-pwin__bar, .hv-pdax__tree, .hv-pdash__story, .hv-prp__media, .hv-prod__para, .hv-tools, .jv-kpi, .jv-chat__bot) { background: var(--vd-dentro); }
+html body :is(.hv-bid__opt:not([aria-checked="true"]), .hv-proc__steps li.is-on) { background: var(--vd-dentro); border-color: var(--vd-borda); }
+/* Contato: campos um pouco mais fechados que a placa, para ler bem o que se digita */
+html body :is(.contato-form__input, .contato-form__select, .contato-form__textarea) { background-color: rgba(255,255,255,.7); }
+html.theme-dark body :is(.contato-form__input, .contato-form__select, .contato-form__textarea) { background-color: rgba(3,14,30,.5); }
+/* Jarvis: seções deixam o fundo passar; cartões "pronto" e "em construção" mantêm a cor da borda */
+html body :is(.jv, .jv-hero, .jv-sec--soft, .jv-final) { background: none; }
+html.theme-dark body .jv { --jv-body: #BDD5EA; --jv-muted: #A6C0D9; --jv-accent: #6FD9F7; }
+html:not(.theme-dark) body .jv { --jv-accent: #7E401C; --jv-muted: #554C5C; }
+html body .jv-core__tag { background: var(--vd-cheio); border-radius: 999px; }
+html body .jv-evo--ok { border-color: var(--jv-ok) !important; }
+html body .jv-evo--build { border-color: var(--jv-build) !important; }
+/* Cabeçalho e rodapé */
+html body .site-header { background: var(--vd-barra); border-bottom-color: var(--vd-borda); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); }
+html.theme-dark body .v2-footer { background: rgba(4,16,34,.62); border-top-color: var(--vd-borda); }
+html:not(.theme-dark) .v2-footer { --color-accent: #E0A07A; } /* rodapé segue azul-escuro no claro: destaque mais aberto para dar leitura */
+/* Chave de tema do dashboard */
+.site-header #themeToggle { display: none; }
+.site-header .vd-sw { position: relative; isolation: isolate; flex: none; width: 66px; height: 36px; min-height: 0; padding: 0; border: 0; border-radius: 13px; opacity: 1; cursor: pointer;
+    --an: 90deg; --ne: #ffab2e; background: #efe7de; box-shadow: inset 0 2px 6px rgba(90,60,40,.28), 0 0 0 1px #fff;
+    transition: background .5s .25s, box-shadow .5s .25s, --an .8s cubic-bezier(.5,.1,.3,1), --ne .5s .3s; }
+html .site-header .vd-sw.is-escuro { --an: 225deg; --ne: #7f8cff; background: #040a16; box-shadow: inset 0 2px 7px rgba(0,0,0,.75), 0 0 0 1px rgba(170,225,255,.22); }
+.site-header .vd-sw:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+.vd-kb { position: absolute; left: 33px; top: 3px; width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(160deg,#fff,#f3ece4); transition: left .75s cubic-bezier(.5,.05,.2,1), background .5s .25s; }
+.is-escuro .vd-kb { left: 3px; background: linear-gradient(160deg,#34445f,#18243a); }
+.vd-kb canvas { position: absolute; inset: 4px; width: 22px; height: 22px; z-index: 2; }
+.vd-kb::before, .vd-kb::after { content: ""; position: absolute; inset: -2px; border-radius: 12px; padding: 2px; background: conic-gradient(from calc(var(--an) - 90deg), transparent, var(--ne) 55deg, #fff 90deg, var(--ne) 125deg, transparent 180deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.vd-kb::before { inset: -3px; z-index: -1; -webkit-mask: none; mask: none; filter: blur(7px); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .6s; animation-timing-function: ease-in-out; }
+/* Celular e toque: vidro sem desfoque ao vivo, para a rolagem ficar leve */
+@media (max-width: 900px), (hover: none) {
+    :root { --vd-bg: linear-gradient(135deg, rgba(255,255,255,.82), rgba(255,250,245,.66)); }
+    html.theme-dark { --vd-bg: linear-gradient(135deg, rgba(60,130,190,.36), rgba(7,28,57,.76) 38%, rgba(7,28,57,.7)); }
+    html body :is(.hv-dor, .hv-diag__panel, .hv-top5, .hv-vpanel, .hv-tcard, .hv-quem__pill, .hv-metas__tabs, .hv-dre, .hv-ccard, .hv-lead, .hv-pwin, .hv-prod__media, .jv-card, .contato-form, .contato-estado, .site-header, .hv-folder__front, .hv-folder__back, .hv-folder__tab) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    html body .site-header { background: var(--vd-cheio); }
+    html.theme-dark body main .hv-folder--grid.hv-folder--grid { --glass: rgba(10,34,66,.98); }
+    html:not(.theme-dark) body main .hv-folder--grid.hv-folder--grid { --glass: rgba(255,255,255,.98); }
+}
+@media (max-width: 760px) {
+    body::before { background-image: url('../img/fundo/vidro-claro-cel.webp'); }
+    html.theme-dark body::before { background-image: url('../img/fundo/vidro-escuro-cel.webp'); }
+}
+@media (prefers-reduced-motion: reduce) { .site-header .vd-sw, .vd-kb { transition: none; } }
+/* iPad em pé e janelas estreitas: o topo cabe em uma linha */
+@media (min-width: 761px) and (max-width: 999px) {
+    .site-header .site-nav { gap: 11px; }
+    .site-header .site-nav a { font-size: 13px; white-space: nowrap; }
+    .site-header .site-header__tools { gap: 8px; }
+}
+@media (min-width: 761px) and (max-width: 929px) { .site-header .site-logo__text { display: none; } }
+@media (min-width: 761px) and (max-width: 829px) { .site-header .site-nav { gap: 8px; } .site-header .site-nav a { font-size: 12px; } }

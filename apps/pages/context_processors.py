@@ -6,7 +6,7 @@ from django.conf import settings
 
 from .central import central_ativa
 
-WHATSAPP_NUMERO = "5561993029988"
+WHATSAPP_NUMERO = "5561996802850"
 
 
 def _versao_estaticos():
@@ -33,7 +33,7 @@ def _wa(mensagem):
 def site(request):
     """Variáveis globais usadas em todas as páginas."""
     return {
-        "STATIC_V": STATIC_V,
+        "STATIC_V": _versao_estaticos() if settings.DEBUG else STATIC_V,  # no PC, recalcula a cada abertura
         "SITE_URL":getattr(settings, "SITE_URL", "https://www.servicesbi.com.br"),
         "CLARITY_ID": getattr(settings, "CLARITY_ID", ""),
         "WHATSAPP_NUMERO": WHATSAPP_NUMERO,
@@ -43,7 +43,7 @@ def site(request):
         "WA_JARVIS": _wa("Olá Leles, vi o site da ServicesBI e quero entrar na lista de espera do Jarvis."),
         "JARVIS_APP_URL": "https://jarvis.servicesbi.com.br/",  # Jarvis online (login no próprio Jarvis)
         "EMAIL_CONTATO": "servicesbi.ltda@gmail.com",
-        "LINKEDIN_URL": "https://www.linkedin.com/in/jrleles/",
+        "LINKEDIN_URL": "https://www.linkedin.com/in/lelesjunior/",
         # Central de comando (clique no logo): só no PC, nunca no site publicado.
         "CENTRAL_LOCAL": central_ativa(request),
     }

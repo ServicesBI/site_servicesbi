@@ -6,4 +6,5 @@
 <a class="{% if current_url == 'produtos' %}is-active{% endif %}" href="{% url 'pages:produtos' %}"{% if current_url == 'produtos' %} aria-current="page"{% endif %}>Nossos Produtos</a>
 <a class="{% if current_url == 'cases' %}is-active{% endif %}" href="{% url 'pages:cases' %}"{% if current_url == 'cases' %} aria-current="page"{% endif %}>Cases</a>
 <a class="{% if current_url == 'sobre' or current_url == 'curriculo' %}is-active{% endif %}" href="{% url 'pages:sobre' %}"{% if current_url == 'sobre' %} aria-current="page"{% endif %}>Sobre</a>
+<a class="{% if current_url == 'contato' %}is-active{% endif %}" href="{% url 'pages:contato' %}"{% if current_url == 'contato' %} aria-current="page"{% endif %}>Contato</a>
 {% endwith %}

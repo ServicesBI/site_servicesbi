@@ -139,6 +139,23 @@ HERO_CARDS_PRODUTOS = [
 ]
 
 
+# Só na home: cards magros de produtos, sem link nem selo (tipo, descrição, imagem clara, imagem escura)
+PRODUTOS_TEXTO_HOME = {
+    "SIGE": ("ERP · Sistema Integrado de Gestão Empresarial",
+             "Cadastros, compras, vendas, estoque e financeiro num sistema só. O fluxo de caixa sai direto das operações do dia a dia, sem planilha paralela.",
+             "img/home/portfolio/destaques/sige-servicesbi.webp", "img/home/portfolio/destaques/sige-servicesbi.webp"),
+    "Jarvis": ("Assistente de IA com agentes especialistas",
+               "Você pede por chat ou por voz, ele chama o agente certo e devolve o trabalho pronto: conciliação, análise, planilha ou modelo de Power BI.",
+               "img/home/cards/light/card05-jarvis.webp", "img/home/cards/dark/card05-jarvis.webp"),
+    "Automações n8n": ("Robôs e integrações · Python e n8n",
+                       "Ligam os sistemas que você já usa e assumem o trabalho repetitivo: conciliam planilhas, montam relatórios e mandam avisos por e-mail e WhatsApp.",
+                       "img/home/pastas/n8n-vidro-claro.webp", "img/home/pastas/n8n-vidro-escuro.webp"),
+    "Excel corporativo": ("Modelos financeiros prontos",
+                          "Fluxo de caixa, DRE e precificação. Você preenche os dados e vê o saldo, o lucro e a margem, com Power Query e VBA cuidando dos cálculos.",
+                          "img/home/pastas/excel-vidro-claro.webp", "img/home/pastas/excel-vidro-escuro.webp"),
+}
+
+
 def _ferramentas_home():
     itens = []
     for titulo, tipo, selo, faz, para, link, rota, img, img_dark in FERRAMENTAS_HOME:
@@ -177,8 +194,10 @@ CASES_HOME = [
 HERO_CARDS_PADRAO = [
     ("Diagnóstico inicial", "wa", "img/home/cards/light/card04.webp", "img/home/cards/dark/card04.webp"),
     ("Análise de dados", "pages:powerbi", "img/home/cards/light/card02.webp", "img/home/cards/dark/card02.webp"),
-    ("Automações", "pages:automacoes", "img/home/cards/light/card03.webp", "img/home/cards/dark/card03.webp"),
+    ("Automações", "pages:automacoes", "img/home/cards/light/card03-chip.webp", "img/home/cards/dark/card03-chip.webp"),
 ]
+# Quarto card, só na home
+HERO_CARD_JARVIS = ("Jarvis IA", "pages:jarvis", "img/home/cards/light/card05-jarvis.webp", "img/home/cards/dark/card05-jarvis.webp")
 HERO_CARDS_POWERBI = [
     ("Conexão com banco de dados", "#entrega-title", "img/home/cards/light/card03.webp", "img/home/cards/dark/card03.webp"),
     ("ETL", "#entrega-title", "img/home/cards/light/card01.webp", "img/home/cards/dark/card01.webp"),
@@ -301,6 +320,7 @@ def _indicadores_hero():
         "res_mil": _br(res / 1000),
         "pe_mil": _br(pe / 1000, 0),
         "folga": _br(folga),
+        "pe_raw": f"{100 - folga:.1f}",  # ponto de equilíbrio em % da receita (medidor)
         "sobra": _br(res_pct, 2),
     }
     passos = [  # (base, topo, tipo, rótulo, valor exibido) em R$ mil
@@ -389,8 +409,60 @@ def _contexto_modelo():
     return contexto
 
 
+def _dre_home():
+    """DRE do hero da home: sinal, % da receita líquida e barra (escala = receita bruta) de cada linha."""
+    v = {rotulo: _num(valor) for rotulo, valor, _pct, _tot in DRE_ILUSTRATIVA}
+    rb, rl = v["Receita bruta"], v["Receita líquida"]
+    linhas, saldo = [], 0
+    for i, (rotulo, valor, _pct, total) in enumerate(DRE_ILUSTRATIVA):
+        n = _num(valor)
+        saldo = n if total else saldo + n
+        ultimo = i == len(DRE_ILUSTRATIVA) - 1
+        linhas.append({
+            "rotulo": rotulo.replace("(−) ", ""),
+            "sinal": "" if i == 0 else ("=" if total else "−"),
+            "tipo": "res" if ultimo else ("total" if total else "neg"),
+            "valor": valor,
+            "pct": _br(n / rl * 100).replace("-", "−") + "%",
+            "inicio": f"{0 if total else saldo / rb * 100:.2f}",
+            "largura": f"{abs(n) / rb * 100:.2f}",
+        })
+    return linhas
+
+
+# Serviços da home: a Consultoria no lugar do SIGE (que já tem a seção própria logo acima).
+# (título, o que resolve, rota ou âncora, imagem clara, imagem escura, selo)
+PASTAS_HOME = [
+    ("Consultoria Financeira", "Descubra para onde vai o lucro", "#diagnostico",
+     "img/home/pastas/consultoria-vidro-claro.webp", "img/home/pastas/consultoria-vidro-escuro.webp", ""),
+    ("Jarvis", "IA para aliviar as tarefas da rotina", "pages:jarvis",
+     "img/home/Services_Jarvis/orquestrador.webp", "img/home/cards/dark/card05-jarvis.webp", ""),
+    ("Business Intelligence", "Veja o lucro sem esperar o fechamento", "pages:powerbi",
+     "img/home/pastas/bi-vidro-claro.webp", "img/home/pastas/bi-vidro-escuro.webp", ""),
+    ("Projetos em Python", "O sistema que a sua rotina pede", "pages:python",
+     "img/home/pastas/python-vidro-claro.webp", "img/home/pastas/python-vidro-escuro.webp", ""),
+    ("Automações n8n", "Menos digitação, menos erro", "pages:automacoes",
+     "img/home/pastas/n8n-vidro-claro.webp", "img/home/pastas/n8n-vidro-escuro.webp", ""),
+    ("Modelos em Excel", "Caixa, DRE e preço sob controle", "pages:excel",
+     "img/home/pastas/excel-vidro-claro.webp", "img/home/pastas/excel-vidro-escuro.webp", ""),
+]
+
+
 def home(request):
-    return render(request, "pages/home.html", _contexto_modelo())
+    contexto = _contexto_modelo()
+    contexto["marquee_pastas"] = [
+        {"titulo": t, "sub": sub, "url": u if u.startswith("#") else reverse(u),
+         "claro": c, "escuro": e or c, "selo": selo}
+        for t, sub, u, c, e, selo in PASTAS_HOME
+    ]
+    contexto["dre_home"] = _dre_home()
+    contexto["ferramentas"] = [
+        dict(f, magro=True, **dict(zip(("tipo", "faz", "img", "img_dark"), PRODUTOS_TEXTO_HOME[f["titulo"]])))
+        for f in contexto["ferramentas"]
+    ]
+    contexto["metas"]["meses"] = ["Novembro", "Dezembro", "Janeiro"]
+    contexto["hero_cards"] = _hero_cards(HERO_CARDS_PADRAO + [HERO_CARD_JARVIS])
+    return render(request, "pages/home.html", contexto)
 
 
 def _redirecionar(request, destino, titulo):

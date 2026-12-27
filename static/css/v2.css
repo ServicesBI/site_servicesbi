@@ -779,8 +779,14 @@ html.theme-dark .v2-footer__meta { border-top-color: rgba(56, 200, 240, 0.22); }
 .v2-footer .v2-footer__social { grid-column: 3; justify-self: end; display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .v2-footer__social a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); opacity: 1; transition: background .2s, color .2s, border-color .2s; }
 .v2-footer__social svg { width: 17px; height: 17px; fill: currentColor; }
-.v2-footer__social a:hover { background: #FFFFFF; color: var(--brand-petroleo); border-color: #FFFFFF; }
-html.theme-dark .v2-footer__social a:hover { background: #38C8F0; color: #0B1C33; border-color: #38C8F0; }
+/* Mouse em cima: a bolinha ganha a cor real de cada rede (--rede), nos dois temas */
+.v2-footer .v2-footer__social a:hover, .v2-footer .v2-footer__social a:focus-visible,
+html.theme-dark .v2-footer .v2-footer__social a:hover, html.theme-dark .v2-footer .v2-footer__social a:focus-visible { color: #FFFFFF; background: var(--rede) border-box; border-color: var(--rede-borda, transparent); }
+.v2-footer__social .rede-linkedin { --rede: #0A66C2; }
+.v2-footer__social .rede-instagram { --rede: linear-gradient(45deg, #F9B03F, #E1306C 50%, #833AB4); }
+.v2-footer__social .rede-tiktok, .v2-footer__social .rede-x { --rede: #0B0B0F; --rede-borda: rgba(255, 255, 255, 0.6); }
+.v2-footer__social .rede-github { --rede: #24292F; --rede-borda: rgba(255, 255, 255, 0.6); }
+.v2-footer__social .rede-whatsapp { --rede: #1FA855; }
 @media (max-width: 720px) {
     .v2-footer__base { grid-template-columns: 1fr; }
     .v2-footer__base .v2-footer__meta, .v2-footer__social { grid-column: 1; justify-self: center; }

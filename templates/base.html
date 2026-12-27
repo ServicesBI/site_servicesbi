@@ -46,6 +46,9 @@
     <link rel="stylesheet" href="{% static 'css/footer.css' %}?v={{ STATIC_V }}">
     <link rel="stylesheet" href="{% static 'css/v2.css' %}?v={{ STATIC_V }}">
     {% block extra_head %}{% endblock %}
+    {# Fundo em degradê e vidro em todas as páginas. Para voltar ao visual anterior, apague estas duas linhas. #}
+    <link rel="stylesheet" href="{% static 'css/vidro.css' %}?v={{ STATIC_V }}">
+    <script src="{% static 'js/vidro.js' %}?v={{ STATIC_V }}" defer></script>
 </head>
 <body>
     {% include "includes/header.html" %}

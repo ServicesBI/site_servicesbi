@@ -1,6 +1,85 @@
-{% extends "pages/modelo_consultoria.html" %}
-{# Página baseada no modelo da Consultoria Financeira. A versão anterior está em pages/antigas/contato.html. #}
+{% extends "base.html" %}
+{% load static %}
+{# Página Contato: texto e canais à esquerda, formulário à direita. O envio abre o WhatsApp com a mensagem pronta (static/js/contato.js). A versão antiga está em pages/antigas/contato.html. #}
 
 {% block title %}Contato | ServicesBI{% endblock %}
-{% block meta_description %}Fale com a ServicesBI: agende um diagnóstico financeiro gratuito pelo WhatsApp ou pelo formulário. Consultoria financeira, dashboards em Power BI e automação.{% endblock %}
-{% block schema %}{% endblock schema %}
+{% block meta_description %}Fale com a ServicesBI: conte o que está travando o financeiro da sua empresa pelo formulário, WhatsApp ou e-mail.{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/pages/contato.css' %}?v={{ STATIC_V }}">
+{% endblock %}
+
+{% block content %}
+<section class="ct" aria-labelledby="contato-titulo">
+    <div class="ct__grid">
+        <div class="ct__copy">
+            <p class="ct__eyebrow">— Contato</p>
+            <h1 class="ct__title" id="contato-titulo">Conte o que está travando <em>o seu financeiro.</em></h1>
+            <p class="ct__lead">Caixa apertado, margem que caiu, planilha que não bate ou sistema que não conversa com o outro. Preencha o formulário e explique com as suas palavras.</p>
+            <ul class="ct__canais" aria-label="Outros canais">
+                <li><a href="{{ WA_GERAL }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp: (61) 99680-2850"><span class="ct__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg></span>(61) 99680-2850</a></li>
+                <li><a href="mailto:{{ EMAIL_CONTATO }}" aria-label="E-mail: {{ EMAIL_CONTATO }}"><span class="ct__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19A1.5 1.5 0 0 1 23 5.5v.62l-11 6.6-11-6.6V5.5A1.5 1.5 0 0 1 2.5 4zM1 8.45V18.5A1.5 1.5 0 0 0 2.5 20h19a1.5 1.5 0 0 0 1.5-1.5V8.45l-11 6.6z"/></svg></span>{{ EMAIL_CONTATO }}</a></li>
+                <li><a href="{{ LINKEDIN_URL }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn: linkedin.com/in/lelesjunior"><span class="ct__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span>linkedin.com/in/lelesjunior</a></li>
+            </ul>
+        </div>
+
+        <div class="ct__painel">
+            <form id="contato-form" class="contato-form" novalidate aria-label="Formulário de contato">
+                {# Campo-isca contra robôs: invisível para as pessoas #}
+                <div class="contato-form__honeypot" aria-hidden="true">
+                    <label for="website">Website</label>
+                    <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="contato-form__group">
+                    <label class="contato-form__label" for="nome">Nome</label>
+                    <input class="contato-form__input" type="text" name="nome" id="nome" required autocomplete="name">
+                </div>
+                <div class="contato-form__group">
+                    <label class="contato-form__label" for="empresa">Empresa <small>(opcional)</small></label>
+                    <input class="contato-form__input" type="text" name="empresa" id="empresa" autocomplete="organization">
+                </div>
+                <div class="contato-form__group">
+                    <label class="contato-form__label" for="email">E-mail</label>
+                    <input class="contato-form__input" type="email" name="email" id="email" required autocomplete="email" spellcheck="false" placeholder="voce@empresa.com.br">
+                </div>
+                <div class="contato-form__group">
+                    <label class="contato-form__label" for="whatsapp">WhatsApp <small>(opcional)</small></label>
+                    <input class="contato-form__input" type="tel" name="whatsapp" id="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000">
+                </div>
+                <div class="contato-form__group contato-form__group--largo">
+                    <label class="contato-form__label" for="tipo_demanda">Assunto</label>
+                    <select class="contato-form__select" name="tipo_demanda" id="tipo_demanda" required>
+                        <option value="" disabled selected>Selecione uma opção</option>
+                        <option>Consultoria financeira</option>
+                        <option>Power BI e dashboards</option>
+                        <option>Automação e sistemas</option>
+                        <option>SIGE</option>
+                        <option>Outro assunto</option>
+                    </select>
+                </div>
+                <div class="contato-form__group contato-form__group--largo">
+                    <label class="contato-form__label" for="mensagem">Mensagem</label>
+                    <textarea class="contato-form__textarea" name="mensagem" id="mensagem" rows="5" required placeholder="Ex.: vendo bem, mas não sei quanto sobra no fim do mês."></textarea>
+                </div>
+
+                <p id="contato-form-erro" class="contato-form__erro" role="alert" hidden></p>
+
+                <div class="contato-form__fim">
+                    <button class="contato-form__submit" type="submit" id="contato-submit">Enviar pelo WhatsApp →</button>
+                    <p class="contato-form__lgpd">O WhatsApp abre com a mensagem pronta. Seus dados são usados só para responder o contato.</p>
+                </div>
+            </form>
+
+            <div id="contato-estado-sucesso" class="contato-estado" role="status" hidden>
+                <p class="contato-estado__title">Falta só enviar no WhatsApp.</p>
+                <p class="contato-estado__text">Sua mensagem já está escrita na conversa. Se o WhatsApp não abriu, <a id="contato-wa-fallback" href="{{ WA_GERAL }}" target="_blank" rel="noopener noreferrer">abra por aqui</a>.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/contato.js' %}?v={{ STATIC_V }}"></script>
+{% endblock %}

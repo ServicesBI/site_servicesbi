@@ -112,7 +112,7 @@ Menu e rodapé usam a mesma lista: `templates/includes/menu_links.html`.
 - **Formulário de contato** (`static/js/contato.js`): monta a mensagem com os campos e **abre o WhatsApp** (`wa.me`). Não depende de servidor nem de webhook. Tem honeypot anti-spam. Para trocar por n8n ou Formspree no futuro, basta substituir a função que abre o WhatsApp por um `fetch()`.
 - **Botão flutuante do WhatsApp** em todas as páginas (`base.html` + `whatsapp-float.css`).
 - **Microsoft Clarity:** só carrega se `CLARITY_ID` estiver preenchido no `.env`.
-- **Número de WhatsApp no código:** `5561993029988` (em `context_processors.py` e `contato.js`). ⚠ O número informado como canal da ServicesBI é **(61) 98574-9988** — conferir qual é o correto antes de divulgar.
+- **Número de WhatsApp da empresa:** (61) 99680-2850, `5561996802850` no código (em `context_processors.py`, `contato.js`, `footer.html`, `contato.html` e `modelo_consultoria.html`). Linha nova, confirmada em 23/12/2026; os números anteriores não valem mais.
 - E-mail atual: `servicesbi.ltda@gmail.com` (plano: `contato@servicesbi.com.br` via Cloudflare Email Routing).
 
 ## 7. Tema claro/escuro
