@@ -16,7 +16,7 @@ $ErrorActionPreference = "Stop"
 
 $L    = Split-Path -Parent $PSScriptRoot
 $K    = "$HOME\.ssh\servicesbi_oci"
-$S    = "ubuntu@168.75.87.24"
+$S    = "ubuntu@163.176.159.183"
 $PastaServ = "/home/ubuntu/site_servicesbi"
 $URLS = @("https://servicesbi.com.br/", "https://servicesbi.com.br/contato/")
 $PY   = Join-Path $L ".venv\Scripts\python.exe"

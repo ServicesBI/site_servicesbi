@@ -1564,3 +1564,16 @@ html.theme-dark .hv-dq { --qa: #6FDCFF; --qp: #3BD39A; --qn: #FF8A6B; --qw: #FFC
 .hv-tcard--magro .hv-tcard__title { margin-bottom: 10px; }
 .hv-tcard__txt { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--h-band-muted); }
 @media (max-width: 640px) { .hv-tcard--magro .hv-tcard__body { padding: 16px 18px 20px; } }
+
+/* Janela da Consultoria: acabamento premium no escuro (azul profundo com luz ciano) */
+html.theme-dark #hvConsultoria{--jb:rgba(130,214,255,.34);--ja:#4DDCFF;--jf:radial-gradient(120% 55% at 88% -8%,rgba(40,190,255,.42),transparent 52%),radial-gradient(75% 45% at -6% 104%,rgba(30,170,255,.40),transparent 60%),radial-gradient(60% 90% at 104% 62%,rgba(20,110,200,.22),transparent 60%),linear-gradient(155deg,#04172F 0%,#020D1E 48%,#031A36 100%);--jc:linear-gradient(160deg,rgba(32,104,168,.30),rgba(4,20,44,.72) 55%,rgba(8,40,76,.60));--vf:linear-gradient(165deg,rgba(24,92,150,.30),rgba(2,14,32,.82));--h-hero-accent:#4DDCFF;background:rgba(0,6,18,.72)}
+html.theme-dark #hvConsultoria .hv-jan__cx{box-shadow:inset 0 1px 0 rgba(200,244,255,.38),0 0 0 1px rgba(40,170,255,.10),0 0 60px rgba(20,150,240,.20),0 40px 90px rgba(0,4,14,.65)}
+html.theme-dark #hvConsultoria .hv-jan__g li{box-shadow:inset 0 1px 0 rgba(190,240,255,.42),inset 0 0 24px rgba(30,160,255,.08),0 14px 30px rgba(0,6,20,.45)}
+html.theme-dark #hvConsultoria .hv-jan__x{border-color:rgba(77,220,255,.75);box-shadow:0 0 16px rgba(77,220,255,.35),inset 0 0 10px rgba(77,220,255,.18)}
+html.theme-dark #hvConsultoria .hv-jan__a .hv-btn--outline{border-color:rgba(130,214,255,.55);background:linear-gradient(180deg,rgba(40,110,170,.28),rgba(4,20,44,.7));box-shadow:inset 0 1px 0 rgba(200,244,255,.28),0 0 18px rgba(30,160,255,.18)}
+html.theme-dark #hvConsultoria .hv-jan__v .ln{filter:drop-shadow(0 0 4px rgba(77,220,255,.8))}
+/* WhatsApp da janela: a mesma bolinha verde do menu */
+#hvConsultoria .hv-jan__a{align-items:center}
+#hvConsultoria .hv-jan__wa{flex:none;width:44px;height:44px}
+#hvConsultoria .hv-jan__wa svg{width:24px;height:24px}
+@media(max-width:900px){#hvConsultoria .hv-jan__wa{align-self:center}}

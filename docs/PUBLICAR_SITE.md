@@ -25,8 +25,8 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 
 ## Como o site funciona no ar
 
-- Servidor: Oracle Cloud (OCI), Ubuntu, máquina `servicesbi-vm`, IP `168.75.87.24`.
-- Acesso: `ssh -i ~/.ssh/servicesbi_oci ubuntu@168.75.87.24`.
+- Servidor: Oracle Cloud (OCI), Ubuntu, máquina `servicesbi-a1`, IP `163.176.159.183`.
+- Acesso: `ssh -i ~/.ssh/servicesbi_oci ubuntu@163.176.159.183`.
 - Nginx: `/etc/nginx/sites-enabled/servicesbi`.
   - `/` e `/static/` → arquivos prontos em `/home/ubuntu/site_servicesbi/cloudflare_dist`.
   - `/sige/` e `/sige-demo/` → Django do SIGE (outro projeto, em `/home/ubuntu/SIGE_ServicesBI`).
@@ -52,7 +52,7 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
    ```
 4. Servidor:
    ```
-   ssh -i ~/.ssh/servicesbi_oci ubuntu@168.75.87.24
+   ssh -i ~/.ssh/servicesbi_oci ubuntu@163.176.159.183
    cd /home/ubuntu/site_servicesbi
    git pull --ff-only origin main
    ```
